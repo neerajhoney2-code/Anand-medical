@@ -229,16 +229,6 @@ header{background:var(--n);position:sticky;top:0;z-index:99;box-shadow:0 2px 12p
   border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:14px;}
 
 
-/* ── INSTALL TABS ── */
-.inst-tab{flex:1;padding:7px 4px;background:var(--bg);border:1.5px solid var(--bd);
-  border-radius:8px;font-size:10px;font-weight:700;cursor:pointer;color:var(--mu);
-  font-family:inherit;transition:all .2s;}
-.inst-tab.on{background:#0A2240;color:#F9A825;border-color:#0A2240;}
-.inst-panel{margin-top:8px;}
-.ios-step{display:flex;align-items:flex-start;gap:10px;padding:8px 0;
-  border-bottom:1px solid #F0F4FA;}
-.ios-step:last-child{border-bottom:none;}
-
 </style>
 </head>
 <body>
@@ -874,46 +864,17 @@ function dismissBanner() {
 }
 
 function showInstallHelp() {
-  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
   var isAndroid = /android/i.test(navigator.userAgent);
   if (isAndroid && deferredPrompt) {
     doInstall();
   } else {
-    autoDetectBrowser();
     document.getElementById("ios-popup").className = "show";
-  }
-}
-
-
-function switchTab(tab) {
-  var tabs = ["ios","chrome","samsung"];
-  for (var i=0; i<tabs.length; i++) {
-    var t = document.getElementById("tab-"+tabs[i]);
-    var p = document.getElementById("panel-"+tabs[i]);
-    if (tabs[i] === tab) {
-      t.className = "inst-tab on";
-      p.style.display = "block";
-    } else {
-      t.className = "inst-tab";
-      p.style.display = "none";
-    }
-  }
-}
-
-/* Auto-detect browser and show correct tab */
-function autoDetectBrowser() {
-  var ua = navigator.userAgent.toLowerCase();
-  if (/samsung/.test(ua)) {
-    switchTab("samsung");
-  } else if (/android/.test(ua)) {
-    switchTab("chrome");
-  } else {
-    switchTab("ios");
   }
 }
 
 function dismissIOS() {
   document.getElementById("ios-popup").className = "";
+  sessionStorage.setItem("iosDismissed", "1");
 }
 
 /* Show install popup after 4 sec on mobile if not installed */
@@ -921,7 +882,6 @@ setTimeout(function() {
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
   var isAndroid = /android/i.test(navigator.userAgent);
   if ((isIOS || isAndroid) && !sessionStorage.getItem("iosDismissed") && !deferredPrompt) {
-    autoDetectBrowser();
     document.getElementById("ios-popup").className = "show";
   }
 }, 4000);
