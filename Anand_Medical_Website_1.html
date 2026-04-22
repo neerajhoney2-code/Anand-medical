@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- PWA META TAGS -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Anand Medical">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMEEyMjQwIi8+PHJlY3QgeD0iNTYiIHk9IjIxNiIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI4MCIgcng9IjQwIiBmaWxsPSIjRjlBODI1Ii8+PHJlY3QgeD0iMjE2IiB5PSI1NiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjQwMCIgcng9IjQwIiBmaWxsPSIjRjlBODI1Ii8+PC9zdmc+">
+<!-- END PWA META -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0A2240">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anand Medical">
+<title>Anand Medical And Distributors</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--n:#0A2240;--s:#1565C0;--g:#F9A825;--gr:#2E7D32;--r:#C62828;--bg:#F0F4FA;--bd:#DCE8F5;--mu:#607D8B}
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--n);overflow-x:hidden}
+header{background:var(--n);position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.hdr{display:flex;align-items:center;padding:0 12px;height:54px;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:pointer}
+.logo-i{width:32px;height:32px;background:var(--g);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.logo-t{font-size:11px;font-weight:800;color:#fff;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-t small{display:block;font-size:8px;font-weight:400;color:rgba(255,255,255,.4);letter-spacing:.5px}
+.hdr-btns{display:flex;gap:6px;flex-shrink:0}
+.hbtn{width:36px;height:36px;border-radius:8px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;position:relative}
+.hbtn-wa{background:#25D366;color:#fff}
+.hbtn-cart{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.2)}
+.cbadge{position:absolute;top:-4px;right:-4px;background:var(--g);color:var(--n);border-radius:50%;width:16px;height:16px;font-size:9px;font-weight:900;display:none;align-items:center;justify-content:center}
+.srch-bar{background:var(--s);padding:8px 12px;border-bottom:3px solid var(--g)}
+.srch-row{display:flex;gap:7px}
+.srch-row input{flex:1;padding:10px 12px;border:none;border-radius:9px;font-size:14px;color:var(--n);outline:none;font-family:inherit}
+.srch-row button{padding:10px 14px;background:var(--g);border:none;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;color:var(--n);white-space:nowrap;font-family:inherit}
+.chips{display:flex;gap:6px;padding:9px 12px;background:var(--n);overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.7);padding:5px 11px;border-radius:50px;font-size:11px;white-space:nowrap;text-decoration:none;font-weight:600;flex-shrink:0}
+.chip-wa{background:rgba(37,211,102,.18);border-color:rgba(37,211,102,.3);color:#4ADE80}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:99;background:var(--n);display:flex;border-top:2px solid var(--g);padding-bottom:env(safe-area-inset-bottom)}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 4px 8px;cursor:pointer;color:rgba(255,255,255,.4);font-size:9px;font-weight:700;gap:3px;border:none;background:none;font-family:inherit}
+.bnav-ico{font-size:18px;line-height:1}
+.bnav-btn.on{color:var(--g)}
+.pg{display:none;padding-bottom:70px}
+.pg.on{display:block}
+.pad{padding:13px 12px 80px}
+.hero{background:linear-gradient(140deg,var(--n) 0%,#1a4080 50%,var(--s) 100%);padding:20px 14px 24px;text-align:center}
+.hero-tag{display:inline-block;background:rgba(249,168,37,.18);border:1px solid rgba(249,168,37,.35);color:var(--g);padding:3px 12px;border-radius:50px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-size:clamp(18px,5.5vw,34px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:6px}
+.hero h1 b{color:var(--g)}
+.hero p{color:rgba(255,255,255,.65);font-size:12px;line-height:1.5}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.07);border-radius:10px;overflow:hidden;margin-top:14px}
+.hs{padding:9px 4px;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.hs:last-child{border-right:none}
+.hs-n{font-size:16px;font-weight:800;color:var(--g)}
+.hs-l{font-size:8px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px;margin-top:1px}
+.stitle{font-size:14px;font-weight:800;color:var(--n);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.stitle::after{content:"";flex:1;height:2px;background:linear-gradient(to right,var(--bd),transparent)}
+.cpills{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:14px;scrollbar-width:none}
+.cpills::-webkit-scrollbar{display:none}
+.cpill{display:flex;align-items:center;gap:4px;padding:7px 12px;background:#fff;border:1.5px solid var(--bd);border-radius:50px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;color:var(--n)}
+.cpill:active,.cpill.on{background:var(--s);color:#fff;border-color:var(--s)}
+.cdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.fbox{background:#fff;border-radius:12px;padding:12px 10px;box-shadow:0 2px 10px rgba(10,34,64,.08);border:1px solid var(--bd);margin-bottom:14px}
+.fhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.fctrls{display:flex;gap:4px}
+.fbtn{width:28px;height:28px;border:1.5px solid var(--bd);border-radius:7px;background:var(--bg);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;color:var(--n);border:none;background:var(--bg)}
+.fbtn:active{background:var(--n);color:#fff}
+.pbtn{width:28px;height:28px;border:1.5px solid var(--g);border-radius:7px;background:rgba(249,168,37,.1);cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--n)}
+.prog{height:3px;background:var(--bd);border-radius:3px;margin-bottom:10px;overflow:hidden}
+.pbar{height:100%;background:var(--g);border-radius:3px;transition:width 80ms linear;width:0}
+.fdots{display:flex;justify-content:center;gap:4px;margin-top:10px}
+.fdot{width:5px;height:5px;border-radius:50%;background:var(--bd);cursor:pointer;transition:all .2s}
+.fdot.on{background:var(--g);width:14px;border-radius:3px}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pc{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(10,34,64,.07);border:1px solid var(--bd);display:flex;flex-direction:column}
+.pc-top{padding:10px 9px 8px;display:flex;flex-direction:column;min-height:72px}
+.pc-type{display:inline-block;background:rgba(255,255,255,.22);color:#fff;font-size:8px;font-weight:800;padding:2px 5px;border-radius:3px;letter-spacing:.8px;margin-bottom:4px;align-self:flex-start}
+.pc-name{font-size:11px;font-weight:700;color:#fff;line-height:1.25;flex:1}
+.pc-pack{font-size:9px;color:rgba(255,255,255,.6);margin-top:2px}
+.pc-bot{padding:7px 8px 8px;display:flex;flex-direction:column;gap:4px}
+.pc-co{font-size:9px;color:var(--mu);font-weight:600;line-height:1.2}
+.pc-actions{display:flex;gap:4px}
+.pc-wa{width:30px;height:30px;background:#25D366;color:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;flex-shrink:0}
+.pc-add{flex:1;padding:7px 4px;background:var(--n);color:#fff;border:none;border-radius:7px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit}
+.pc-add.done{background:var(--gr)}
+.no-res{text-align:center;padding:32px 12px;color:var(--mu);font-size:13px;grid-column:1/-1}
+.fbar{background:#fff;border-radius:12px;padding:11px;margin-bottom:11px;box-shadow:0 2px 8px rgba(10,34,64,.07);border:1px solid var(--bd)}
+.fbar input,.fbar select{padding:9px 11px;border:1.5px solid var(--bd);border-radius:8px;font-size:13px;font-family:inherit;color:var(--n);outline:none;background:var(--bg);width:100%}
+.fbar input:focus,.fbar select:focus{border-color:var(--s)}
+.frow2{display:flex;gap:7px;margin-top:7px}
+.frow2 select{flex:1}
+.fclear{padding:9px;background:var(--n);color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;margin-top:7px}
+.rinfo{font-size:10px;color:var(--mu);margin-bottom:7px;font-weight:600}
+.pagi{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:12px;padding-bottom:8px}
+.pagi-btn{padding:7px 11px;border:1.5px solid var(--bd);border-radius:7px;background:#fff;font-size:11px;font-weight:700;cursor:pointer;color:var(--n);font-family:inherit}
+.pagi-btn.on{background:var(--s);color:#fff;border-color:var(--s)}
+.co-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.co-card{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(10,34,64,.07);border:1px solid var(--bd);overflow:hidden}
+.co-top{padding:12px 10px;background:linear-gradient(135deg,var(--n),var(--s))}
+.co-ico{font-size:20px;margin-bottom:5px}
+.co-nm{font-size:10px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:4px}
+.co-cnt{font-size:9px;color:rgba(255,255,255,.6);background:rgba(255,255,255,.12);display:inline-block;padding:2px 7px;border-radius:20px}
+.co-btn{width:100%;padding:9px;background:var(--bg);border:none;font-size:11px;font-weight:700;cursor:pointer;color:var(--s);font-family:inherit}
+.co-btn:active{background:var(--s);color:#fff}
+.qr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.qrb{background:#fff;border-radius:10px;padding:10px 6px;text-align:center;box-shadow:0 2px 8px rgba(10,34,64,.07);border:1px solid var(--bd)}
+.qrb img{width:100%;max-width:80px;border-radius:6px;margin:0 auto 6px;display:block}
+.qrb-l{font-size:10px;font-weight:700;color:var(--n);margin-bottom:1px}
+.qrb-d{font-size:8px;color:var(--mu);margin-bottom:6px}
+.qrb a{display:block;padding:5px;background:var(--n);color:#fff;border-radius:5px;font-size:9px;font-weight:700;text-decoration:none}
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.ccard{background:#fff;border-radius:12px;padding:12px 9px;box-shadow:0 2px 8px rgba(10,34,64,.07);border:1px solid var(--bd);text-align:center}
+.ccard-ico{font-size:24px;margin-bottom:6px}
+.ccard-l{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px}
+.ccard-v{font-size:11px;font-weight:700}
+.ccard-v a{color:var(--s);text-decoration:none}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.fcard{background:#fff;border-radius:12px;padding:12px 10px;box-shadow:0 2px 8px rgba(10,34,64,.07);border:1px solid var(--bd)}
+.fcard-ico{font-size:20px;margin-bottom:5px}
+.fcard-t{font-size:11px;font-weight:700;margin-bottom:2px}
+.fcard-d{font-size:10px;color:var(--mu);line-height:1.4}
+.ahero{background:linear-gradient(135deg,var(--n),var(--s));border-radius:12px;padding:18px 14px;color:#fff;margin-bottom:13px}
+.ahero h2{font-size:17px;font-weight:800;margin-bottom:6px}
+.ahero p{color:rgba(255,255,255,.8);line-height:1.6;font-size:11px}
+.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.lbox{background:var(--bg);border-radius:8px;border:1px solid var(--bd);padding:9px 8px}
+.lbox-l{font-size:9px;color:var(--mu);font-weight:600;margin-bottom:2px;text-transform:uppercase}
+.lbox-v{font-size:10px;font-weight:700;font-family:monospace;color:var(--n)}
+.cart-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:199;display:none;backdrop-filter:blur(3px)}
+.cart-ov.on{display:block}
+.cart-dr{position:fixed;bottom:0;left:0;right:0;max-height:88vh;background:#fff;z-index:200;border-radius:20px 20px 0 0;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.cart-dr.on{transform:translateY(0)}
+.cart-hd{background:var(--n);padding:13px 14px;display:flex;align-items:center;justify-content:space-between;border-radius:20px 20px 0 0}
+.cart-hd h3{color:#fff;font-size:15px;font-weight:800}
+.cart-cl{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:7px;width:28px;height:28px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cart-bd{flex:1;overflow-y:auto;padding:11px 12px;-webkit-overflow-scrolling:touch}
+.cart-empty{text-align:center;padding:28px 12px;color:var(--mu);font-size:13px}
+.cart-empty small{display:block;margin-top:5px;font-size:10px}
+.ci{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd)}
+.ci-col{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0}
+.ci-info{flex:1;min-width:0}
+.ci-nm{font-size:11px;font-weight:700;color:var(--n)}
+.ci-co{font-size:9px;color:var(--mu);margin-top:1px}
+.ci-qty{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.qbtn{width:26px;height:26px;border:1.5px solid var(--bd);border-radius:6px;background:var(--bg);cursor:pointer;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--n)}
+.qinp{width:44px;text-align:center;border:1.5px solid var(--s);border-radius:6px;padding:3px 1px;font-size:12px;font-weight:700;font-family:inherit;color:var(--n);background:#fff;outline:none;-moz-appearance:textfield}
+.qinp::-webkit-inner-spin-button,.qinp::-webkit-outer-spin-button{-webkit-appearance:none}
+.ci-del{background:none;border:none;color:var(--r);font-size:15px;cursor:pointer;padding:3px;flex-shrink:0}
+.cart-ft{padding:11px 12px;border-top:2px solid var(--bd);background:var(--bg)}
+.cart-tot{font-size:10px;color:var(--mu);margin-bottom:8px;font-weight:600}
+.obtns{display:flex;flex-direction:column;gap:6px}
+.obtn{padding:12px;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+.obtn-wa{background:#25D366;color:#fff}
+.obtn-em{background:var(--s);color:#fff}
+.obtn-cl{background:#fff;color:var(--mu);border:1.5px solid var(--bd);font-size:11px}
+.afab{position:fixed;bottom:76px;right:12px;z-index:99;background:var(--g);color:var(--n);border:none;border-radius:50px;padding:9px 12px;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(249,168,37,.45);font-family:inherit;display:flex;align-items:center;gap:4px}
+.adm-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:299;display:none}
+.adm-ov.on{display:block}
+.adm-pan{position:fixed;bottom:0;left:0;right:0;max-height:92vh;background:#fff;z-index:300;border-radius:20px 20px 0 0;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.adm-pan.on{transform:translateY(0)}
+.adm-hd{background:var(--n);padding:13px 14px;display:flex;align-items:center;justify-content:space-between;border-radius:20px 20px 0 0}
+.adm-hd h3{color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;gap:5px}
+.adm-cl{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:7px;width:28px;height:28px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.adm-bd{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.adm-info{background:var(--bg);padding:9px 12px;font-size:10px;color:var(--mu);line-height:1.5;border-bottom:1px solid var(--bd)}
+.adm-info b{color:var(--n)}
+.adm-fs{padding:9px 12px 6px}
+.adm-ft{font-size:10px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;display:flex;align-items:center;justify-content:space-between}
+.adm-ft button{background:none;border:none;color:var(--r);font-size:10px;font-weight:700;cursor:pointer}
+.fchips{display:flex;flex-wrap:wrap;gap:4px}
+.fchip{display:flex;align-items:center;gap:3px;background:var(--g);color:var(--n);border-radius:50px;padding:3px 7px 3px 8px;font-size:10px;font-weight:700}
+.fchip button{background:none;border:none;cursor:pointer;font-size:12px;color:var(--n);line-height:1;padding:0}
+.fempty{font-size:10px;color:var(--mu);font-style:italic;padding:2px 0}
+.adm-sb{padding:8px 12px;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);position:sticky;top:0;background:#fff;z-index:2}
+.adm-sb input{width:100%;padding:9px 11px;border:1.5px solid var(--bd);border-radius:8px;font-size:12px;font-family:inherit;color:var(--n);outline:none;background:var(--bg)}
+.adm-sb input:focus{border-color:var(--s)}
+.adm-list{padding:7px 10px}
+.adm-item{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:8px;margin-bottom:4px;border:1.5px solid transparent;background:var(--bg);cursor:pointer}
+.adm-item.sel{background:#FFF9E6;border-color:var(--g)}
+.adm-t{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:800;color:#fff;flex-shrink:0}
+.adm-inf{flex:1;min-width:0}
+.adm-nm{font-size:11px;font-weight:700;line-height:1.25}
+.adm-co{font-size:9px;color:var(--mu);margin-top:1px}
+.adm-star{font-size:18px;flex-shrink:0}
+.adm-ft2{padding:10px 12px;border-top:2px solid var(--bd);background:var(--bg)}
+.adm-save{width:100%;padding:12px;background:var(--n);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+.adm-cnt{font-size:10px;color:var(--mu);text-align:center;margin-top:4px}
+.footer{background:var(--n);color:rgba(255,255,255,.5);padding:20px 12px 82px;font-size:10px;line-height:1.9;text-align:center}
+.footer b{color:var(--g)}
+.footer a{color:rgba(255,255,255,.4);text-decoration:none}
+
+/* ── INSTALL BANNER ── */
+#inst-banner{display:none;position:fixed;top:0;left:0;right:0;z-index:9999;
+  background:linear-gradient(135deg,#0A2240,#1565C0);
+  padding:12px 14px;align-items:center;gap:10px;
+  border-bottom:3px solid #F9A825;box-shadow:0 4px 20px rgba(0,0,0,.4);}
+#inst-banner.show{display:flex;}
+.ib-icon{width:46px;height:46px;background:#F9A825;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.ib-txt{flex:1;min-width:0;}
+.ib-title{font-size:13px;font-weight:800;color:#fff;line-height:1.2;}
+.ib-sub{font-size:10px;color:rgba(255,255,255,.6);margin-top:2px;}
+.ib-btn{background:#F9A825;color:#0A2240;border:none;border-radius:10px;
+  padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;
+  font-family:inherit;white-space:nowrap;flex-shrink:0;}
+.ib-close{background:rgba(255,255,255,.12);border:none;color:rgba(255,255,255,.7);
+  border-radius:8px;width:30px;height:30px;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* ── IOS INSTALL POPUP ── */
+#ios-popup{display:none;position:fixed;bottom:80px;left:16px;right:16px;z-index:9999;
+  background:#fff;border-radius:18px;padding:20px 18px;
+  box-shadow:0 8px 40px rgba(0,0,0,.25);border:2px solid #F9A825;}
+#ios-popup.show{display:block;}
+#ios-popup::after{content:"";position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);
+  border:12px solid transparent;border-top-color:#F9A825;border-bottom:none;}
+.ios-title{font-size:15px;font-weight:800;color:#0A2240;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.ios-title span{width:38px;height:38px;background:#0A2240;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.ios-steps{margin-top:14px;}
+.ios-step{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #F0F4FA;}
+.ios-step:last-child{border-bottom:none;}
+.ios-step-n{width:24px;height:24px;background:#F9A825;color:#0A2240;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:1px;}
+.ios-step-t{font-size:12px;color:#0A2240;line-height:1.5;font-weight:500;}
+.ios-step-t b{color:#1565C0;}
+.ios-close-btn{width:100%;padding:12px;background:#0A2240;color:#fff;border:none;
+  border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:14px;}
+
+
+/* ── INSTALL TABS ── */
+.inst-tab{flex:1;padding:7px 4px;background:var(--bg);border:1.5px solid var(--bd);
+  border-radius:8px;font-size:10px;font-weight:700;cursor:pointer;color:var(--mu);
+  font-family:inherit;transition:all .2s;}
+.inst-tab.on{background:#0A2240;color:#F9A825;border-color:#0A2240;}
+.inst-panel{margin-top:8px;}
+.ios-step{display:flex;align-items:flex-start;gap:10px;padding:8px 0;
+  border-bottom:1px solid #F0F4FA;}
+.ios-step:last-child{border-bottom:none;}
+
+</style>
+</head>
+<body>
+<header>
+<div class="hdr">
+  <div class="logo" onclick="nav('home')">
+    <div class="logo-i">&#128138;</div>
+    <div class="logo-t">Anand Medical And Distributors<small>B2B PHARMA WHOLESALE</small></div>
+  </div>
+  <div class="hdr-btns">
+    <a class="hbtn hbtn-wa" href="https://wa.me/919300910097" target="_blank">&#128172;</a>
+    <button class="hbtn hbtn-cart" onclick="openCart()">&#128722;<span class="cbadge" id="cbadge">0</span></button>
+  </div>
+</div>
+</header>
+<div class="srch-bar">
+  <div class="srch-row">
+    <input type="text" id="srch" placeholder="Search medicines, companies..." onkeydown="if(event.key==='Enter'){doSearch()}">
+    <button onclick="doSearch()">Search</button>
+  </div>
+</div>
+<div class="chips">
+  <a class="chip chip-wa" href="https://wa.me/919300910097" target="_blank">&#128172; WhatsApp Order</a>
+  <a class="chip" href="tel:+919300910097">&#128222; 9300910097</a>
+  <a class="chip" href="mailto:anandmedicalmedibox@gmail.com">&#9993; Email</a>
+  <span class="chip">&#128205; Damoh M.P.</span><button class="chip chip-wa" onclick="showInstallHelp()" style="cursor:pointer;border:none;">&#10507; Install App</button>
+</div>
+
+<!-- INSTALL BANNER (Android Chrome) -->
+<div id="inst-banner">
+  <div class="ib-icon">&#128138;</div>
+  <div class="ib-txt">
+    <div class="ib-title">Install Anand Medical App</div>
+    <div class="ib-sub">Add to home screen for quick access</div>
+  </div>
+  <button class="ib-btn" onclick="doInstall()">&#10507; Install</button>
+  <button class="ib-close" onclick="dismissBanner()">&#10005;</button>
+</div>
+
+<!-- IOS INSTALL POPUP -->
+<div id="ios-popup">
+  <div class="ios-title"><span>&#128138;</span>Add to Home Screen</div>
+  <div class="ios-steps">
+    <div class="ios-step">
+      <div class="ios-step-n">1</div>
+      <div class="ios-step-t">Tap the <b>Share button</b> at the bottom of your browser</div>
+    </div>
+    <div class="ios-step">
+      <div class="ios-step-n">2</div>
+      <div class="ios-step-t">Scroll down and tap <b>"Add to Home Screen"</b> &#10010;</div>
+    </div>
+    <div class="ios-step">
+      <div class="ios-step-n">3</div>
+      <div class="ios-step-t">Tap <b>"Add"</b> — the app icon will appear on your home screen &#127775;</div>
+    </div>
+  </div>
+  <button class="ios-close-btn" onclick="dismissIOS()">Got it &#10003;</button>
+</div>
+
+<div class="cart-ov" id="cart-ov" onclick="closeCart()"></div>
+<div class="cart-dr" id="cart-dr">
+  <div class="cart-hd"><h3>&#128722; Order Cart</h3><button class="cart-cl" onclick="closeCart()">&#10005;</button></div>
+  <div class="cart-bd" id="cart-bd"><div class="cart-empty">&#128722;<br>Cart is empty<small>Tap +Cart on any product</small></div></div>
+  <div class="cart-ft" id="cart-ft" style="display:none">
+    <div class="cart-tot" id="cart-tot"></div>
+    <div class="obtns">
+      <a class="obtn obtn-wa" id="wa-btn" href="#" target="_blank">&#128172; Order via WhatsApp</a>
+      <a class="obtn obtn-em" id="em-btn" href="#">&#128140; Send via Email</a>
+      <button class="obtn obtn-cl" onclick="clearCart()">&#128465; Clear Cart</button>
+    </div>
+  </div>
+</div>
+<button class="afab" onclick="openAdm()">&#9881; Featured</button>
+<div class="adm-ov" id="adm-ov" onclick="closeAdm()"></div>
+<div class="adm-pan" id="adm-pan">
+  <div class="adm-hd"><h3>&#9881; Manage Featured</h3><button class="adm-cl" onclick="closeAdm()">&#10005;</button></div>
+  <div class="adm-bd">
+    <div class="adm-info"><b>Tap any product</b> to &#11088; feature it. Tap Save to apply.</div>
+    <div class="adm-fs">
+      <div class="adm-ft"><span>&#11088; Selected (<span id="fcount">0</span>)</span><button onclick="clearFeat()">Clear All</button></div>
+      <div class="fchips" id="fchips"></div>
+      <div class="fempty" id="fempty">None selected yet</div>
+    </div>
+    <div class="adm-sb"><input type="text" id="adm-srch" placeholder="&#128269; Search product to feature..." oninput="renderAdmList()"></div>
+    <div class="adm-list" id="adm-list"></div>
+  </div>
+  <div class="adm-ft2">
+    <button class="adm-save" onclick="saveFeat()">&#10003; Save &amp; Update Homepage</button>
+    <div class="adm-cnt" id="adm-cnt"></div>
+  </div>
+</div>
+<div class="pg on" id="pg-home">
+  <div class="hero">
+    <div class="hero-tag">&#127470;&#127475; B2B Pharma &middot; Damoh M.P.</div>
+    <h1>Your Trusted <b>Pharma</b><br>Wholesale Partner</h1>
+    <p>56+ companies &middot; 1269 products &middot; Order via WhatsApp</p>
+    <div class="hstats">
+      <div class="hs"><div class="hs-n">1269</div><div class="hs-l">Products</div></div>
+      <div class="hs"><div class="hs-n">56</div><div class="hs-l">Companies</div></div>
+      <div class="hs"><div class="hs-n">B2B</div><div class="hs-l">Wholesale</div></div>
+      <div class="hs"><div class="hs-n">2018</div><div class="hs-l">Est.</div></div>
+    </div>
+  </div>
+  <div class="pad">
+    <div class="cpills">
+      <div class="cpill" onclick="filterType('TAB')"><span class="cdot" style="background:#1565C0"></span>Tablets</div>
+      <div class="cpill" onclick="filterType('CAP')"><span class="cdot" style="background:#00897B"></span>Capsules</div>
+      <div class="cpill" onclick="filterType('INJ')"><span class="cdot" style="background:#E53935"></span>Injections</div>
+      <div class="cpill" onclick="filterType('SYP')"><span class="cdot" style="background:#F57C00"></span>Syrups</div>
+      <div class="cpill" onclick="filterType('DRP')"><span class="cdot" style="background:#7B1FA2"></span>Drops</div>
+      <div class="cpill" onclick="filterType('TOP')"><span class="cdot" style="background:#00838F"></span>Topical</div>
+      <div class="cpill" onclick="filterType('PWD')"><span class="cdot" style="background:#5D4037"></span>Powder</div>
+    </div>
+    <div class="fbox">
+      <div class="fhdr">
+        <div class="stitle" style="margin:0;font-size:13px">&#9889; Featured</div>
+        <div class="fctrls">
+          <button class="fbtn" onclick="rPrev()">&#9664;</button>
+          <button class="pbtn" id="pbtn" onclick="togglePause()">&#9646;&#9646;</button>
+          <button class="fbtn" onclick="rNext()">&#9654;</button>
+        </div>
+      </div>
+      <div class="prog"><div class="pbar" id="pbar"></div></div>
+      <div class="pgrid" id="feat-grid"></div>
+      <div class="fdots" id="fdots"></div>
+      <div style="text-align:center;margin-top:11px">
+        <button onclick="nav('catalogue')" style="padding:10px 22px;background:var(--n);color:#fff;border:none;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">View All 1269 Products &#8594;</button>
+      </div>
+    </div>
+    <div class="stitle">&#127974; Our Companies</div>
+    <div class="co-grid" id="home-co-grid" style="margin-bottom:12px"></div>
+    <div style="text-align:center;margin-bottom:14px">
+      <button onclick="nav('companies')" style="padding:10px 22px;background:var(--s);color:#fff;border:none;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">View All 56 Companies &#8594;</button>
+    </div>
+    <div class="stitle">&#11088; Why Choose Us</div>
+    <div class="fgrid">
+      <div class="fcard"><div class="fcard-ico">&#128722;</div><div class="fcard-t">Easy B2B Ordering</div><div class="fcard-d">WhatsApp or Email</div></div>
+      <div class="fcard"><div class="fcard-ico">&#127974;</div><div class="fcard-t">56+ Companies</div><div class="fcard-d">Authorized top brands</div></div>
+      <div class="fcard"><div class="fcard-ico">&#128205;</div><div class="fcard-t">Local &amp; Reliable</div><div class="fcard-d">Damoh-based since 2018</div></div>
+      <div class="fcard"><div class="fcard-ico">&#9989;</div><div class="fcard-t">100% Genuine</div><div class="fcard-d">Direct from manufacturers</div></div>
+    </div>
+  </div>
+</div>
+<div class="pg" id="pg-catalogue">
+  <div class="pad">
+    <div id="cat-top"><div class="stitle">&#128138; Product Catalogue</div></div>
+    <div class="fbar">
+      <input type="text" id="cat-q" placeholder="&#128269; Search products..." oninput="applyFilters()">
+      <div class="frow2">
+        <select id="type-f" onchange="applyFilters()">
+          <option value="">All Types</option>
+          <option value="TAB">Tablets</option><option value="CAP">Capsules</option>
+          <option value="INJ">Injections</option><option value="SYP">Syrups</option>
+          <option value="DRP">Drops</option><option value="TOP">Topical</option><option value="PWD">Powder</option>
+        </select>
+        <select id="co-f" onchange="applyFilters()"><option value="-1">All Companies</option><option value="0">AGM BIOTECH (P) LTD</option><option value="1">AKUMENTIS HEALTHCARE LTD NOVELTIS</option><option value="2">ALKEM LABORATORIES LIMITED ALTRON</option><option value="3">AMOGH PHARMACEUTICAL PVT LTD</option><option value="4">ARISTO 1MF</option><option value="5">ARISTO 2MF</option><option value="6">ARISTO 3MF</option><option value="7">ARISTO 4MF</option><option value="8">ARISTO 5MF</option><option value="9">ARISTO OTSIRA GENETICA</option><option value="10">ARISTO TF1</option><option value="11">ARISTO TF2</option><option value="12">AVALLAC PHARMACEUTICAL</option><option value="13">AVIS LIFECARE PVT LTD</option><option value="14">CENTRIN PHARMACEUTICAL PVT LTD</option><option value="15">GLENMARK ALLIANCE</option><option value="16">GLENMARK SYNERG</option><option value="17">GLENMARK SYNERG MAX</option><option value="18">HIGLANCE ACCUTE</option><option value="19">HIGLANCE CD CARE</option><option value="20">INGA LABORATORIES PVT LTD</option><option value="21">IPCA 3C</option><option value="22">IPCA 3D</option><option value="23">IPCA ACTINOVA</option><option value="24">IPCA ACTIVA</option><option value="25">IPCA BIONOVA</option><option value="26">IPCA CARDIMAXX</option><option value="27">IPCA CARDIMET</option><option value="28">IPCA CARDINOVA</option><option value="29">IPCA DIANOVA</option><option value="30">IPCA DYNAMIX</option><option value="31">IPCA FLEXICARE</option><option value="32">IPCA INNOVA</option><option value="33">IPCA INNOVEX</option><option value="34">IPCA INTIMA</option><option value="35">IPCA INTIMA M</option><option value="36">IPCA PHARMA</option><option value="37">IPCA PHARMANEXT</option><option value="38">IPCA UROSCIENCE</option><option value="39">JAGDALE HEALTHCARE</option><option value="40">JAGSONPAL PHARMACEUTICAL LTD. FEMBON</option><option value="41">JAGSONPAL PHARMACEUTICALS LTD BONEVA</option><option value="42">JAGSONPAL PHARMACEUTICALS LTD.</option><option value="43">JUGGAT PHARMA</option><option value="44">LAIRIS HEALTHCARE PVT LTD</option><option value="45">MARSUS LIFE SCIENCE</option><option value="46">MEDISA MEDILIFE</option><option value="47">RAPTAKOS BRETT & CO LTD</option><option value="48">RAPTAKOS BRETT EIDIKOS</option><option value="49">SERVIER INDIA PRIVATE LIMITED</option><option value="50">STRASSENBURG PHARMACEUTICALS LIMITED</option><option value="51">SYCUS LIFESCIENCES PVT. LTD.</option><option value="52">UNITED BIOTECH</option><option value="53">VINASIA LIFESCIENES PVT LTD</option><option value="54">ZUVENTUS ATHENA</option><option value="55">ZUVENTUS HEALTHCARE LTD</option></select>
+      </div>
+      <button class="fclear" onclick="clearFilters()">&#10006; Clear Filters</button>
+    </div>
+    <div class="rinfo" id="rinfo"></div>
+    <div class="pgrid" id="prod-grid"></div>
+    <div class="pagi" id="pagi"></div>
+  </div>
+</div>
+<div class="pg" id="pg-companies">
+  <div class="pad">
+    <div class="stitle">&#127974; Partner Companies</div>
+    <div class="fbar" style="margin-bottom:11px"><input type="text" id="co-q" placeholder="&#128269; Search companies..." oninput="renderCo()"></div>
+    <div class="co-grid" id="co-grid"></div>
+  </div>
+</div>
+<div class="pg" id="pg-contact">
+  <div class="pad">
+    <div class="stitle">&#128222; Contact &amp; Order</div>
+    <div class="cgrid">
+      <div class="ccard"><div class="ccard-ico">&#128172;</div><div class="ccard-l">WhatsApp</div><div class="ccard-v"><a href="https://wa.me/919300910097" target="_blank">+91 93009 10097</a></div></div>
+      <div class="ccard"><div class="ccard-ico">&#128222;</div><div class="ccard-l">Phone</div><div class="ccard-v"><a href="tel:+919300910097">9300910097</a></div></div>
+      <div class="ccard"><div class="ccard-ico">&#9993;</div><div class="ccard-l">Email</div><div class="ccard-v" style="font-size:9px"><a href="mailto:anandmedicalmedibox@gmail.com">anandmedicalmedibox@gmail.com</a></div></div>
+      <div class="ccard"><div class="ccard-ico">&#128205;</div><div class="ccard-l">Address</div><div class="ccard-v" style="font-size:9px">Near Samsung Plaza, Damoh M.P. 470661</div></div>
+    </div>
+    <div class="stitle">&#128247; Scan &amp; Connect</div>
+    <div class="qr-grid">
+      <div class="qrb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOCAIAAAD3027yAAAGrElEQVR4nO3d0Y1kNRCGURbtM5EQD0ESD5GQQBPAleDDctl3Z8957nbf7plflkrl8rfP5/ML8F9+vf0A8GMQFUhEBRJRgURUIBEVSEQFElGBRFQgERVIRAWS7+VFv/3+x/Rz/Iu///pzyzrPb1FWLu9ae83T2jdd+15rK++y9vvMKb+YXQUSUYFEVCARFUhEBZJUAXvaVWN52lUJKeusVaV2PeGu+tuuatuuWt/T2i/2tv8xuwokogKJqEAiKpCICiSLFbCnk1WOucpVeZ61Z56rJs09c1lnrUa35m4lza4CiahAIiqQiAokogLJtgrY25ysL82dlDzZ31XMnbh8P7sKJKICiahAIiqQiAokX7YCtuZkF9baOc1dpzJPfouyzvvZVSARFUhEBRJRgURUINlWAbtb05ib1jVXp5o7mfi0ayra2qfvcvd/zK4CiahAIiqQiAokogLJYgXs7s19u9ztg1p7nq/6mqe3/Y/ZVSARFUhEBRJRgURUIPn2+XxuP8P/tmumfVl5bhLXmrmp8ifvXnQKEr4sUYFEVCARFUhEBZLUAzY3jaoodws+P/3kycSvUe86Oau/POEu7oKEo0QFElGBRFQgERVIUgVs7Wzg01z31K537TJ3g+Su55m7HXKXufrb2ne3q0AiKpCICiSiAomoQDJ4CvL9XT1vq63NVaXu3uHoFCT8REQFElGBRFQgERVItt0F+babBEvV5eQ89rXneX/t6OS8+rsVS7sKJKICiahAIiqQiAok23rATvYvrTk5m+vkGcxdtce5de7OHDMHDI4SFUhEBRJRgURUINnWA7Zmrd51ssay9ulz86l21XxOzgF7W73LHDAYJCqQiAokogKJqEAy2AP2dLK6tbZyeVdx8nnmfp81b6tc7WJXgURUIBEVSEQFElGBJPWArVUe7tZzirm5Umvedk5zbeW1d609z8n/H7sKJKICiahAIiqQiAokqQI2V3GaOy34dPI+xLv9VE8n5/nvWuduJ9uTXQUSUYFEVCARFUhEBZJtpyCfTvbnfI1p8HNO3rlZzP0a5oDBZaICiahAIiqQiAok205Bnqwd7Vr57inIt9UD5375NSf/Nwq7CiSiAomoQCIqkIgKJEd7wIq7d0EWb1tn7bNOOlnZ0wMGl4kKJKICiahAIiqQLFbA5moRa+sUP+Izl0+fq/7tWvlk/W3uCe0qkIgKJKICiahAIiqQpArYXEVlzdsmjP2Is/HnamJr5nq3dv0F7SqQiAokogKJqEAiKpCkOWDFyerWyXrXXGXm/R1WcxPYirvTzJ7sKpCICiSiAomoQCIqkCxWwObO4u3q6pmrSs2Zqx29bar8mpPnPZ/sKpCICiSiAomoQCIqkCyegjzpbd1cb7sL8mQ18m1nXXe9q7CrQCIqkIgKJKICiahAsm0S/tvmUz3N9ZvNPc/datvbZnzNTSrTAwbbiAokogKJqEAiKpBcroC9vxPpaa7LaO57naxYlk8v69z9Kz/ZVSARFUhEBRJRgURUINl2F2R5V3FyEtfJqt3T3e6ytec5eevlmrmJZ3YVSEQFElGBRFQgERVIBitga06e+7u78q5urjUnP/3uXLLyPIVdBRJRgURUIBEVSEQFktdVwHZ9+sn7EO+ei3w6eaLwbi3raa5Hzq4CiahAIiqQiAokogLJtgrY3Kynk+sUd7uw1pz8fYqTk8GcgoSjRAUSUYFEVCARFUi+zy1d6gwne66e79rVGbVrOtZcp9au3+dk1e5pV+VTDxgMEhVIRAUSUYFEVCA5egrybifS+ye9n5xy//45aXP0gMEgUYFEVCARFUhEBZLUA7arBnV3Otauz5r7FidPkpaVn36eOfxPdhVIRAUSUYFEVCARFUhSBexuD8+zOnGy6+nu1P2TE+zX3D2ZeHJluwokogKJqEAiKpCICiSLc8Duzkg/Wb052f+29t1Pzua624G2611r7CqQiAokogKJqEAiKpBsm4T/ttsG39abVNY5OVF/zck7CNbMdc3ZVSARFUhEBRJRgURUIBm8C/Jt7tbEdn363A2bxdp9kWu9dnPT+80Bg0GiAomoQCIqkIgKJF+kAvYjzviaO4M5N3Ps6eTtBnef0K4CiahAIiqQiAokogLJtgrY+6dRnTxxWdyd+nXyXsW5z1p7l1OQMEhUIBEVSEQFElGB5Nvn8/nPF73tLsi5M3S7usLW3F35/a95OnmXgV0FElGBRFQgERVIRAWSVAED7CqQiAokogKJqEAiKpCICiSiAomoQCIqkIgKJKICyT9dJd3tFkHrogAAAABJRU5ErkJggg==" alt="WA"><div class="qrb-l">&#128172; WhatsApp</div><div class="qrb-d">Scan to order</div><a href="https://wa.me/919300910097" target="_blank">Open &#8599;</a></div>
+      <div class="qrb"><img src="data:image/png;base64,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" alt="Email"><div class="qrb-l">&#9993; Email</div><div class="qrb-d">Scan to email</div><a href="mailto:anandmedicalmedibox@gmail.com">Send &#8599;</a></div>
+      <div class="qrb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK4AAACuCAIAAAAgbqG5AAADOUlEQVR4nO3dwY3UMABA0V3EmUqohyKph0poYLn8E5GQ5bWdDHrviGYmw+jLiteJ8/7x8fEGb29f7v4CPIUUiBSIFIgUiBSIFIgUiBSIFIgUyNeRF337/mP39/iH379+/vUvq77P9ZOvrscaedfI55w08p2NCkQKRApECkQKZGgGcTV3Fj1i5Ez75Jn/vmPd+xteGRWIFIgUiBSIFMjkDOJq7qx131n0nJG5wL7VhHt/Q6MCkQKRApECkQJZNoM46eQ6xapjPZ9RgUiBSIFIgUiBvOQM4mrkzP/6mpPrC89nVCBSIFIgUiBSIMtmEPf+Hf7k1Uf7/qf3/oZGBSIFIgUiBSIFMjmDeNrf6ufWIFbNO+bupH7ab2hUIFIgUiBSIFIgQzOI/+M6/3v3ZX3+b2hUIFIgUiBSIFIg7yPPpN537r3qWqN75wInVxP27S5rVCBSIFIgUiBSIEMziKu5HYpWvWvuNVf73vWK92UYFYgUiBSIFIgUyOQzqfedD+9bF9i3F9O+dZOTqxtGBSIFIgUiBSIFsmwN4uTawcj3WeXk2oEnyvEIUiBSIFIgUiCTaxAj7p1TzH2fVZ+z7wquq1XPvDMqECkQKRApECmQyd1c9z27+WlzipP3bqz65DlGBSIFIgUiBSIFsmw31333FJzc+2jVvQlzZ/Un5wtXRgUiBSIFIgUiBTJ5H8Sckzsmrfo+T7vSae7oI4wKRApECkQKRApk8nkQV/vO6ueOde9+s6ucvNvaqECkQKRApECkQB73TOp9e5zue4rEyLFGWIPgEaRApECkQKRANu7FtMrcXRhX+/Y1mvvkVfdKrGJUIFIgUiBSIFIgy/ZiWuXkdUQn71bYtyphLyYWkwKRApECkQKZnEFc3Xtefe9cYG4P2H3m1juMCkQKRApECkQKZNkM4qRVdzTsmwucfPr2qtmKUYFIgUiBSIFIgbzkDGLEqjnF3LHu5U5qPkUKRApECkQKZNkM4uR+TSNHX3V388hrVl1DdXKf2CujApECkQKRApECmZxBvOJ1/s9/ptuqo7sPgk+RApECkQKRAjn6TGqezKhApECkQKRApECkQKRApECkQKRApED+AHB/n6gFPo88AAAAAElFTkSuQmCC" alt="Call"><div class="qrb-l">&#128222; Call</div><div class="qrb-d">Scan to call</div><a href="tel:+919300910097">Call &#8599;</a></div>
+    </div>
+    <div style="margin-top:14px;background:#fff;border-radius:12px;padding:13px 11px;box-shadow:0 2px 8px rgba(10,34,64,.07);border:1px solid var(--bd)">
+      <div class="stitle">&#128196; Licenses</div>
+      <div class="lgrid">
+        <div class="lbox"><div class="lbox-l">GSTIN</div><div class="lbox-v">23AYNPK5006D1ZT</div></div>
+        <div class="lbox"><div class="lbox-l">FSSAI</div><div class="lbox-v">21418490000443</div></div>
+        <div class="lbox"><div class="lbox-l">Drug Lic (W)</div><div class="lbox-v">20B/302/39/2018</div></div>
+        <div class="lbox"><div class="lbox-l">Drug Lic (R)</div><div class="lbox-v">21B/303/39/18</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg" id="pg-about">
+  <div class="pad">
+    <div class="ahero"><h2>&#127974; About Us</h2><p>Anand Medical And Distributors is a licensed B2B pharmaceutical wholesale distributor in Damoh, M.P. Est. 2018. Authorized dealerships with 56+ leading pharma companies. Serving chemists, stockists and retail drug stores.</p></div>
+    <div class="stitle">&#127775; Our Strengths</div>
+    <div class="fgrid">
+      <div class="fcard"><div class="fcard-ico">&#127974;</div><div class="fcard-t">56+ Companies</div><div class="fcard-d">Top national brands</div></div>
+      <div class="fcard"><div class="fcard-ico">&#128138;</div><div class="fcard-t">1269 Products</div><div class="fcard-d">Tablets, Injections, Syrups</div></div>
+      <div class="fcard"><div class="fcard-ico">&#9989;</div><div class="fcard-t">Licensed</div><div class="fcard-d">Drug Lic, FSSAI &amp; GST</div></div>
+      <div class="fcard"><div class="fcard-ico">&#128205;</div><div class="fcard-t">Local Presence</div><div class="fcard-d">Serving Damoh since 2018</div></div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  <b>ANAND MEDICAL AND DISTRIBUTORS</b><br>
+  Near Samsung Plaza, Opp. PG College, Damoh (M.P.) 470661<br>
+  &#128222; <a href="tel:+919300910097">9300910097</a> &nbsp;|&nbsp; &#9993; <a href="mailto:anandmedicalmedibox@gmail.com">anandmedicalmedibox@gmail.com</a><br>
+  GSTIN: 23AYNPK5006D1ZT &nbsp;|&nbsp; FSSAI: 21418490000443<br><br>
+  <em>For authorised trade partners only.</em><br>
+  <small>&#169; 2025 Anand Medical And Distributors. All Rights Reserved.</small>
+</div>
+<nav class="bnav">
+  <button class="bnav-btn on" data-p="home"     onclick="nav('home')">    <span class="bnav-ico">&#127968;</span>Home</button>
+  <button class="bnav-btn"   data-p="catalogue" onclick="nav('catalogue')"><span class="bnav-ico">&#128138;</span>Products</button>
+  <button class="bnav-btn"   data-p="companies" onclick="nav('companies')"><span class="bnav-ico">&#127974;</span>Companies</button>
+  <button class="bnav-btn"   data-p="contact"   onclick="nav('contact')">  <span class="bnav-ico">&#128222;</span>Contact</button>
+  <button class="bnav-btn"   data-p="about"     onclick="nav('about')">    <span class="bnav-ico">&#8505;</span>About</button>
+</nav>
+<script>
+var TC={TAB:"#1565C0",CAP:"#00897B",INJ:"#E53935",SYP:"#F57C00",DRP:"#7B1FA2",TOP:"#00838F",PWD:"#5D4037"};
+var CO=["AGM BIOTECH (P) LTD","AKUMENTIS HEALTHCARE LTD NOVELTIS","ALKEM LABORATORIES LIMITED ALTRON","AMOGH PHARMACEUTICAL PVT LTD","ARISTO 1MF","ARISTO 2MF","ARISTO 3MF","ARISTO 4MF","ARISTO 5MF","ARISTO OTSIRA GENETICA","ARISTO TF1","ARISTO TF2","AVALLAC PHARMACEUTICAL","AVIS LIFECARE PVT LTD","CENTRIN PHARMACEUTICAL PVT LTD","GLENMARK ALLIANCE","GLENMARK SYNERG","GLENMARK SYNERG MAX","HIGLANCE ACCUTE","HIGLANCE CD CARE","INGA LABORATORIES PVT LTD","IPCA 3C","IPCA 3D","IPCA ACTINOVA","IPCA ACTIVA","IPCA BIONOVA","IPCA CARDIMAXX","IPCA CARDIMET","IPCA CARDINOVA","IPCA DIANOVA","IPCA DYNAMIX","IPCA FLEXICARE","IPCA INNOVA","IPCA INNOVEX","IPCA INTIMA","IPCA INTIMA M","IPCA PHARMA","IPCA PHARMANEXT","IPCA UROSCIENCE","JAGDALE HEALTHCARE","JAGSONPAL PHARMACEUTICAL LTD. FEMBON","JAGSONPAL PHARMACEUTICALS LTD BONEVA","JAGSONPAL PHARMACEUTICALS LTD.","JUGGAT PHARMA","LAIRIS HEALTHCARE PVT LTD","MARSUS LIFE SCIENCE","MEDISA MEDILIFE","RAPTAKOS BRETT & CO LTD","RAPTAKOS BRETT EIDIKOS","SERVIER INDIA PRIVATE LIMITED","STRASSENBURG PHARMACEUTICALS LIMITED","SYCUS LIFESCIENCES PVT. LTD.","UNITED BIOTECH","VINASIA LIFESCIENES PVT LTD","ZUVENTUS ATHENA","ZUVENTUS HEALTHCARE LTD"];
+var PS=[[1,"AGIDOL-1.5 PLUS TAB","1X10",0,"TAB"],[2,"AGIDOL-5","1X10",0,"TAB"],[3,"AGIDOL-5 PLUS","1X10",0,"TAB"],[4,"AMTOP-10 TAB","1X10",0,"TAB"],[5,"AMTOP-25 TAB","1X10",0,"TAB"],[6,"BETALOL 20","1X10",0,"TAB"],[7,"BETALOL-A","1X10",0,"TAB"],[8,"BETALOL-AH TAB","1X10",0,"TAB"],[9,"BETALOL-F CAP","1X10",0,"CAP"],[10,"BETALOL SR 40 TAB","1X10",0,"TAB"],[11,"DAXTIN-20 TAB","1X10",0,"TAB"],[12,"ESCADA-5 TAB","1X10",0,"TAB"],[13,"ETITOP-0.25","1X10",0,"TAB"],[14,"ETITOP-0.5","1X10",0,"TAB"],[15,"ETITOP-PLUS","1X10",0,"TAB"],[16,"FLY-40 TAB","1X10",0,"TAB"],[17,"MELITRY F TAB","1X10",0,"TAB"],[18,"PATRIOT CR 12.5 TAB","1X10",0,"TAB"],[19,"RISTOP-PLUS TAB","1X10",0,"TAB"],[20,"ZOLETOP-10","1X10",0,"TAB"],[21,"ZOLETOP-5","1X10",0,"TAB"],[22,"LINADAPA","1X10",1,"TAB"],[23,"LINADAPA M TAB","1X10",1,"TAB"],[24,"ROSYCAP-10 MG","1X15",1,"CAP"],[25,"ROSYCAP 20","1X15",1,"CAP"],[26,"ROSYCAP-5 TAB","1X15",1,"CAP"],[27,"ROSYCAP ASP 10/150","1X15",1,"CAP"],[28,"ROSYCAP-ASP 10/75","1X15",1,"CAP"],[29,"ROSYCAP ASP 20/150","1X15",1,"CAP"],[30,"ROSYCAP ASP 20/75","1X15",1,"CAP"],[31,"ROSYCAP EZ","1X10",1,"CAP"],[32,"ROSYCAP-F","1X15",1,"CAP"],[33,"ROSYCAP-GOLD 10/75","1X15",1,"CAP"],[34,"ROSYCAP GOLD 20/150","1X15",1,"CAP"],[35,"ROSYCAP GOLD 20/75 CAP","1X15",1,"CAP"],[36,"ROSYCAP-HC","1X15",1,"CAP"],[37,"SWITDAPA-S","1X10",1,"TAB"],[38,"SWITDAPA-TRIO","1X10",1,"TAB"],[39,"SWITGLIM-M 1/500","1X15",1,"TAB"],[40,"SWITGLIM-M 2/1000","1X10",1,"TAB"],[41,"SWITGLIM-M 2/500","1X15",1,"TAB"],[42,"SWITGLIM-MS 50/1000/1","1X10",1,"TAB"],[43,"SWITGLIM-MS 50/1000/2","1X10",1,"TAB"],[44,"SWITGLIM-MV 1/0.2","1X15",1,"TAB"],[45,"SWITGLIM-MV 2/0.2","1X10",1,"TAB"],[46,"SWITGLIM-MV 2/0.2","1X15",1,"TAB"],[47,"TRELAVEL 100","1X10",1,"TAB"],[48,"AMITAX 500 MG INJECTION","2ML",2,"INJ"],[49,"HEMFER FCM 1K (20ML)","20ML",2,"TAB"],[50,"HEMFER FCM 500 (10ML)","10ML",2,"TAB"],[51,"LINOKEM-600 TAB","1X10",2,"TAB"],[52,"MEROSURE-125 INJ","VAIL",2,"INJ"],[53,"MEROSURE 1GM INJ","VIAL",2,"INJ"],[54,"MEROSURE 250 MG","VIAL",2,"INJ"],[55,"MEROSURE 500MG INJ","VIAL",2,"INJ"],[56,"MEROSURE O 200 MG","1X9",2,"TAB"],[57,"MEROSURE O DRY SYRUP","30ML",2,"SYP"],[58,"MEROSURE O ER 300","1X10",2,"TAB"],[59,"MEROSURE O SYP 60ML","60ML",2,"SYP"],[60,"MEROSURE SB 1.5GM INJ","VIAL",2,"INJ"],[61,"ONDEM 2 ML INJECTION","2ML",2,"INJ"],[62,"ONDEM 4 ML INJECTION","4ML",2,"INJ"],[63,"PIPZO 4.5 GM INJECTION","VIAL",2,"INJ"],[64,"TAXIM 125 MG INJECTION","VIAL",2,"INJ"],[65,"TAXIM 1 GM INJECTION","VIAL",2,"INJ"],[66,"TAXIM 250 MG INJECTION","VAIL",2,"INJ"],[67,"TAXIM 500 MG INJECTION","VIAL",2,"INJ"],[68,"TAZID INJECTION 1000 MG","VIAL",2,"INJ"],[69,"TAZID INJECTION 250 MG","VIAL",2,"INJ"],[70,"XONE 1GM INJECTION","VIAL",2,"INJ"],[71,"XONE 250 MG INJ","VIAL",2,"INJ"],[72,"XONE-ES 1.5 GM","VIAL",2,"INJ"],[73,"XONE-O TABLETS (10S)","1X10",2,"TAB"],[74,"XONE SB 1GM INJ","VIAL",2,"INJ"],[75,"XONE-XP 1.125GM INJ","VIAL",2,"INJ"],[76,"XONE-XP 125 INJ","VAIL",2,"INJ"],[77,"XONE-XP HS INJECTION","VIAL",2,"INJ"],[78,"XONE-XP KID INJ","VIAL",2,"INJ"],[79,"AMKOCID DS SF SYRUP","200ML",3,"SYP"],[80,"AMOBET CAP","1X10",3,"CAP"],[81,"AMODENT GUM PAINT","15GM",3,"TAB"],[82,"AMODIL SF SYP","100ML",3,"SYP"],[83,"AMOFEM SF SYP","200ML",3,"SYP"],[84,"AMOGAIN POWDER","400GM",3,"PWD"],[85,"AMOLAX CAP","1X10",3,"CAP"],[86,"AMOLEX ES CREAM","20GM",3,"TOP"],[87,"AMOLIV D.S CAP","1X10",3,"CAP"],[88,"AMOLIV DS SF SYP","100ML",3,"SYP"],[89,"AMOLIV DS SF SYRUP","200ML",3,"SYP"],[90,"AMOLIVE DROP","30ML",3,"DRP"],[91,"AMOLIVE SF 100ML","100ML",3,"TAB"],[92,"AMOLIVE TAB","1X30",3,"TAB"],[93,"AMOLIV SF SYRUP","200ML",3,"SYP"],[94,"AMOLIV TAB","1X10",3,"TAB"],[95,"AMOPECT E.S. SYP 1X","100ML",3,"SYP"],[96,"AMOPHOS S.F.300ML","300ML",3,"TAB"],[97,"AMOPHOS SF SYP","200ML",3,"SYP"],[98,"AMOZYME SF SYP 100ML","100ML",3,"SYP"],[99,"AMOZYME SF SYRUP","200ML",3,"SYP"],[100,"AMOZYME TAB","1X10",3,"TAB"],[101,"ASHMARI RFT SYRUP","300ML",3,"SYP"],[102,"ASHMARI SF SYRUP 100ML","100ML",3,"SYP"],[103,"ASHMARI SF SYRUP","200ML",3,"SYP"],[104,"ASHMARI TAB","1X30",3,"TAB"],[105,"BAKLO OIL","50ML",3,"TAB"],[106,"BAKLO PLUS CAP","1X10",3,"CAP"],[107,"COUNT UP CAP","1X10",3,"CAP"],[108,"COUNT UP SF SYRUP","200ML",3,"SYP"],[109,"FAGOTEX CAP","1X10",3,"CAP"],[110,"FAGOTEX SF SYP","200ML",3,"SYP"],[111,"FEVITA CAP","1X10",3,"CAP"],[112,"GROW IMUNNE CAP","1X10",3,"CAP"],[113,"NEUROB SF SYP","200ML",3,"SYP"],[114,"ULLAS","1X10",3,"TAB"],[115,"ULLAS CAP","1X10",3,"CAP"],[116,"ZOE DROPS","30ML",3,"DRP"],[117,"ARISTMOL 250 MG SYP","1X60",4,"SYP"],[118,"ARISTOMOL-500 TAB","1X15",4,"TAB"],[119,"ARISTOMOL 650","1X15",4,"TAB"],[120,"ARISTOMOL M 250 SYP","60ML",4,"SYP"],[121,"ARISTOMOL PAEDIATRIC DROPS","15ML",4,"DRP"],[122,"COLISMA DROP","5ML",4,"DRP"],[123,"DURATAZ 1.125GM","VIAL",4,"INJ"],[124,"DURATAZ 2.25G INJ","2.25G",4,"INJ"],[125,"DURATAZ 4.5GM 4.","5GM",4,"TAB"],[126,"GIFAXIN 200","1X10",4,"TAB"],[127,"GIFAXIN 400","1X10",4,"TAB"],[128,"GIFAXIN 550","1X10",4,"TAB"],[129,"LENTECLIN-LB CAP","1X10",4,"CAP"],[130,"MAXICEF O 100 SYP","30ML",4,"SYP"],[131,"MAXICEF O 200 TAB","1X10",4,"TAB"],[132,"MAXICEF OF","1X10",4,"TAB"],[133,"MEGAGLIPTIN 20","1X10",4,"TAB"],[134,"MEGAGLIPTIN MF","1X10",4,"TAB"],[135,"MEGAZOLID 600 TAB","1X10",4,"TAB"],[136,"MEGAZOLIDE 100 DRY SYRP","30ML",4,"TAB"],[137,"MEGAZOLID-IV","300ML",4,"TAB"],[138,"MERO 125MG INJ","VIAL",4,"INJ"],[139,"MERO 1G INJ","VIAL",4,"INJ"],[140,"MERO 250MG INJ","VIAL",4,"INJ"],[141,"MERO 500MG INJ","VIAL",4,"INJ"],[142,"MERO O 100MG SYP","30ML",4,"SYP"],[143,"MERO-O 200","1X10",4,"TAB"],[144,"MERO-O ER 300","1X10",4,"TAB"],[145,"MERO SB 1.5 GM","VIAL",4,"INJ"],[146,"MONTINA -FX","1X10",4,"TAB"],[147,"MONTINA-L DT TAB","1X10",4,"TAB"],[148,"MONTINA-L SYP 1X","30ML",4,"SYP"],[149,"MONTINA-L TAB","1X10",4,"TAB"],[150,"MUCIFLO TAB","1X10",4,"TAB"],[151,"PANTOP-20 TAB","1X10",4,"TAB"],[152,"PANTOP 40 TAB","1X15",4,"TAB"],[153,"PANTOP-D","1X15",4,"TAB"],[154,"PANTOP DSR","1X15",4,"TAB"],[155,"PANTOP HP KIT","1X6",4,"TAB"],[156,"PANTOP INJ 40MG","40MG",4,"INJ"],[157,"PANTOP-IT CAP","1X10",4,"CAP"],[158,"PANTOP-LS CAP","1X10",4,"CAP"],[159,"PANTOP MPS SYP","200ML",4,"SYP"],[160,"PYLOSHOT CAP","1X10",4,"CAP"],[161,"SCARAB LOTION","100ML",4,"TAB"],[162,"SMULAC LIQUID","200ML",4,"TAB"],[163,"SMULAC SYP","100ML",4,"SYP"],[164,"ULTRASPAS","1X10",4,"TAB"],[165,"V-TOTAL NEW","1X10",4,"TAB"],[166,"V-TOTAL SYP","200ML",4,"SYP"],[167,"V-TOTAL WOMEN","1X10",4,"TAB"],[168,"V-TOTEL 100 ML","100ML",4,"TAB"],[169,"V-TOTEL DROP","15ML",4,"DRP"],[170,"AMBRODIL-D 12","60ML",5,"TAB"],[171,"AMBRODIL D SYP","100ML",5,"SYP"],[172,"BILAMONT SUSP","60ML",5,"TAB"],[173,"BILAMONT TAB","1X10",5,"TAB"],[174,"COMBITHER 120 TAB","1X6",5,"TAB"],[175,"COMBITHER DRY SYP","15ML",5,"SYP"],[176,"COMBITHER FORTE TAB","1X10",5,"TAB"],[177,"HATRIC-3 DROP","15ML",5,"DRP"],[178,"HATRIC-3 SYP","60ML",5,"SYP"],[179,"HATRIC-3 TAB NEW","1X10",5,"TAB"],[180,"HATRIC SYP","30ML",5,"SYP"],[181,"MEGA-CV 1.2G INJ 1","VAIL",5,"INJ"],[182,"MEGA CV 228.5 MG 30ML","30ML",5,"TAB"],[183,"MEGA CV 228.5 MG 60ML","60ML",5,"TAB"],[184,"MEGA CV 375","1X6",5,"TAB"],[185,"MEGA CV 625","1X10",5,"TAB"],[186,"MEGA-CV DROP","10ML",5,"DRP"],[187,"MEGA-CV ES","50ML",5,"TAB"],[188,"MEGA CV FORTE 30ML","30ML",5,"TAB"],[189,"MEGA-CV FORTE 60ML","60ML",5,"TAB"],[190,"MEGA CV KID DT 228.5MG","1X6",5,"TAB"],[191,"MIKACIN-1000MG","2ML",5,"TAB"],[192,"MIKACIN 100 MG INJ","2ML",5,"INJ"],[193,"MIKACIN 250MG INJ","2ML",5,"INJ"],[194,"MIKACIN-500 INJ","2ML",5,"INJ"],[195,"MIKACIN 750 MG","3ML",5,"TAB"],[196,"MONTAZ 125 MG 1","VIAL",5,"INJ"],[197,"MONTAZ 1G INJ","1GM",5,"INJ"],[198,"MONTAZ 281.25MG INJ","250MG",5,"INJ"],[199,"MONTAZ 562.5 MG INJ","500MG",5,"INJ"],[200,"MULTIDENT TOOTH GEL","35GM",5,"TOP"],[201,"NASOHOLD-AZ","120MD",5,"TAB"],[202,"NASOHOLD NASAL SPRAY","120MD",5,"TAB"],[203,"NASOHOLD-OX","7GM",5,"TAB"],[204,"OMCEF-100 TAB DT","1X10",5,"TAB"],[205,"OMCEF 200 MG TAB","1X10",5,"TAB"],[206,"PRO GG DROP","4ML",5,"DRP"],[207,"PROGG RF","0.5G",5,"TAB"],[208,"RANTOP SYP","100ML",5,"SYP"],[209,"SOFTERON GOLD DROPS","30ML",5,"DRP"],[210,"SOFTERON GOLD SUSP","150ML",5,"TAB"],[211,"SOFTERON GOLD TAB","1X10",5,"TAB"],[212,"ULTRAZOLID 200 MG","1X6",5,"TAB"],[213,"UTJOY 200ML SUS","200ML",5,"TAB"],[214,"UTJOY N 100 TAB","1X14",5,"TAB"],[215,"UTJOY SUSP","100ML",5,"TAB"],[216,"VISCORAFT SUSPENSION","150ML",5,"TAB"],[217,"AEROMONT-B SUSP","1X60",6,"TAB"],[218,"AEROMONT-B TAB","1X10",6,"TAB"],[219,"AMBRODIL DROP","15ML",6,"DRP"],[220,"AMBRODIL LS DROP","15ML",6,"DRP"],[221,"AMBRODIL-LS JUNIOR","60ML",6,"TAB"],[222,"AMBRODIL LS SYP","100ML",6,"SYP"],[223,"AMBRODIL PLUS SYP","100ML",6,"SYP"],[224,"AMBRODIL S SYP","100ML",6,"SYP"],[225,"BIOGERMINA 10X","5ML",6,"TAB"],[226,"CHEXID D CAP","1X10",6,"CAP"],[227,"CHEXID RF 40 TAB","1X10",6,"TAB"],[228,"CLINGEN 3 SUPPOSITORIES","1X7",6,"TAB"],[229,"CLINGEN FORTE","1X7",6,"TAB"],[230,"CLINGEN SUPPOSITORIES","1X7",6,"TAB"],[231,"DYDROJOY 10 MG TAB","1X10",6,"TAB"],[232,"FOLINEXT GOLD TAB","1X10",6,"TAB"],[233,"FOLINEXT TAB","1X30",6,"TAB"],[234,"FORCEF 250 TAB","1X10",6,"TAB"],[235,"FORCEF 500 TAB","1X10",6,"TAB"],[236,"FORCEF CV 250 TAB","1X6",6,"TAB"],[237,"FORCEF CV 500 TAB","1X6",6,"TAB"],[238,"FORCEF ORAL SUSPENSION","30ML",6,"TAB"],[239,"IMAX FCM INJ","10ML",6,"INJ"],[240,"IMAX S INJECTION","5ML",6,"INJ"],[241,"IMAX XT SUSPENSION","1X150",6,"TAB"],[242,"IMAX XT TAB","1X10",6,"TAB"],[243,"INTIMACY PLUS 2","1X21",6,"TAB"],[244,"INTIMACY PLUS 3","1X21",6,"TAB"],[245,"LETPRO 2.5","1X5",6,"TAB"],[246,"MAGNA SB 1.5GM INJ","VIAL",6,"INJ"],[247,"MEGAFERON CAP","1X10",6,"CAP"],[248,"MY PILL","1X21",6,"TAB"],[249,"ACECLO MR","1X10",7,"TAB"],[250,"ACECLO PLUS TAB","1X15",7,"TAB"],[251,"ACECLO-SERA","1X10",7,"TAB"],[252,"ACECLO SPAS","1X10",7,"TAB"],[253,"ACECLO SR","1X10",7,"TAB"],[254,"CONSTINEW 5 MG TAB","1X10",7,"TAB"],[255,"DAROLAC AQUA 10X","5ML",7,"TAB"],[256,"DAROLAC CAP","1X10",7,"CAP"],[257,"DAROLAC SACHET","10PACK",7,"PWD"],[258,"DAROLAC Z SACH","2GX10SACH",7,"TAB"],[259,"FOSFOCIN SACHET","3GM",7,"PWD"],[260,"GABAMAX GOLD CAP","1X10",7,"CAP"],[261,"GABAMAX M-NT TAB","1X10",7,"TAB"],[262,"GABAMAX NT 50","1X10",7,"TAB"],[263,"GABAMAX NT TAB","1X10",7,"TAB"],[264,"LULIDERM 40GM","40GM",7,"TAB"],[265,"LULIDERM CREAM","10GM",7,"TOP"],[266,"LULIDERM CREAM 20GM","20GM",7,"TOP"],[267,"LULIDERM LOTION","30ML",7,"TAB"],[268,"MEGAHEAL GEL","15G",7,"TOP"],[269,"MEGAHEAL GEL","200GM",7,"TOP"],[270,"MEGAHEAL GEL","50GRAM",7,"TOP"],[271,"MEGAHEAL SPRAY","60ML",7,"TAB"],[272,"MEGAPEN 1 GM INJ","VIAL",7,"INJ"],[273,"MEGAPEN 500 MG INJ","VIAL",7,"INJ"],[274,"MEGAPEN CAP","1X10",7,"CAP"],[275,"MEGAPEN KID TAB","1X10",7,"TAB"],[276,"MONOCEF-1GM INJ","1GM",7,"INJ"],[277,"MONOCEF-250 INJ","VAIL",7,"INJ"],[278,"MONOCEF-500 INJ","VAIL",7,"INJ"],[279,"MONOCEF-ESB 1.5 GM","VIAL",7,"INJ"],[280,"MONOCEF-O 100 MG SYP 18G/","30ML",7,"SYP"],[281,"MONOCEF-O 100MG TAB","1X10",7,"TAB"],[282,"MONOCEF-O 200MG","1X10",7,"TAB"],[283,"MONOCEF-O 25 DROPS 3GM/","10ML",7,"DRP"],[284,"MONOCEF-O 50 DROPS 6GM/","10ML",7,"DRP"],[285,"MONOCEF-O 50 SYP","30ML",7,"SYP"],[286,"MONOCEF O CV 100 SYP","30ML",7,"SYP"],[287,"MONOCEF-O CV 200 TAB","1X10",7,"TAB"],[288,"MONOCEF-O CV 50 SYP 3.6G/","30ML",7,"SYP"],[289,"MONOCEF-SB 1.5 GM INJ","1GM",7,"INJ"],[290,"MONOCEF SB 375 INJ 1","VAIL",7,"INJ"],[291,"SMULYTE 4K LIQUID","100ML",7,"TAB"],[292,"SMULYTE ORAL SUSPENSION","200ML",7,"TAB"],[293,"UDI1 300 MG","1X10",7,"TAB"],[294,"URIHOLD 25 MG TAB","1X10",7,"TAB"],[295,"URIHOLD 50 MG TAB","1X10",7,"TAB"],[296,"URIHOLD-S 25 MG TAB","1X10",7,"TAB"],[297,"URIHOLD-S 50 MG TAB","1X10",7,"TAB"],[298,"VONASEC 10","1X10",7,"TAB"],[299,"VONASEC 20 TAB","1X10",7,"TAB"],[300,"ZEROTUSS LS DROP","15ML",7,"DRP"],[301,"ZEROTUSS LS SYRUP","100ML",7,"SYP"],[302,"ARISTOZYME CAP","1X15",8,"CAP"],[303,"ARISTOZYME DROP","15ML",8,"DRP"],[304,"ARISTOZYME GOLD TAB","1X10",8,"TAB"],[305,"ARISTOZYME SYP","200ML",8,"SYP"],[306,"AZIVENT 100 MG SYP","15ML",8,"SYP"],[307,"AZIVENT 200 MG SYP","15ML",8,"SYP"],[308,"AZIVENT-250 TAB","1X10",8,"TAB"],[309,"AZIVENT 500MG","1X5",8,"TAB"],[310,"BOSPI TABLETS 10S (SL)","1X10",8,"TAB"],[311,"DAROLAC MINI 6X","5ML",8,"TAB"],[312,"DAROLAC SYRUP","30ML",8,"SYP"],[313,"DEZACOR-6 TAB","1X10",8,"TAB"],[314,"DEZACOR SYP","30ML",8,"SYP"],[315,"FLEXON 262.5 MG SUSPENSION","100ML",8,"TAB"],[316,"FLEXON 650","1X15",8,"TAB"],[317,"FLEXON GEL","30GM",8,"TOP"],[318,"FLEXON-MR TAB","1X10",8,"TAB"],[319,"FLEXON SUSPENSION 60ML","60ML",8,"TAB"],[320,"FLEXON TAB","1X15",8,"TAB"],[321,"GRANDEM 1ML","1MLX5",8,"TAB"],[322,"GRANDEM MD TAB","1X10",8,"TAB"],[323,"GRANDEM SYP","10ML",8,"SYP"],[324,"MEGA FLEXON TAB","1X10",8,"TAB"],[325,"OMNICEF-0 100 60ML","60ML",8,"TAB"],[326,"OMNICEF CV TAB","1X10",8,"TAB"],[327,"OMNICEF O 100 DT","1X10",8,"TAB"],[328,"OMNICEF-O 100 SYP","30ML",8,"SYP"],[329,"OMNICEF-O 200","1X10",8,"TAB"],[330,"OMNICEF O 400","1X10",8,"TAB"],[331,"OMNICEF-O 50 60ML","60ML",8,"TAB"],[332,"OMNICEF-O 50 SYP","30ML",8,"SYP"],[333,"OMNICEF PLUS TAB","1X10",8,"TAB"],[334,"ORNOF TAB","1X10",8,"TAB"],[335,"SMUTH CAP","1X10",8,"CAP"],[336,"SMUTH CREAM","30G",8,"TOP"],[337,"SMUTH FIBRE","105GM",8,"TAB"],[338,"SMUTH L SYRUP","150ML",8,"SYP"],[339,"SMUTH SUSP 200ML","200ML",8,"TAB"],[340,"SMUTH SUSPENSION 110ML","110ML",8,"TAB"],[341,"ZEROTUSS D12 SUSPENSION 60ML (","60ML",8,"TAB"],[342,"ZEROTUSS-D 60ML SYP","60ML",8,"SYP"],[343,"ZEROTUSS-D SYP","100ML",8,"SYP"],[344,"ZEROTUSS SF SUS","100ML",8,"TAB"],[345,"ZEROTUSS SYP","60ML",8,"SYP"],[346,"ZYMOFLAM D TAB","1X10",8,"TAB"],[347,"AMLOSAFE 2.5MG","1X15",9,"TAB"],[348,"AMLOSAFE 3D","1X10",9,"TAB"],[349,"AMLOSAFE 5","1X15",9,"TAB"],[350,"AMLOSAFE-AT","1X15",9,"TAB"],[351,"AMLOSAFE MT 25","1X10",9,"TAB"],[352,"AMLOSAFE MT 50","1X10",9,"TAB"],[353,"AMLOSAFE TM 40","1X10",9,"TAB"],[354,"BIGOMET 500MG","1X10",9,"TAB"],[355,"BIGOMET SR 500","1X10",9,"TAB"],[356,"CARDIBIS 2.5","1X10",9,"TAB"],[357,"CARDIBIS 5","1X10",9,"TAB"],[358,"CROMOPLEX FORTE CAP","1X10",9,"CAP"],[359,"FLODART DZ CAP","1X10",9,"CAP"],[360,"FLODART PLUS","1X10",9,"TAB"],[361,"FLODART TAB","1X10",9,"TAB"],[362,"FONDUM INJ 0.","5ML",9,"INJ"],[363,"GLIPON 20 MG","1X10",9,"TAB"],[364,"GLIPON MF TAB","1X10",9,"TAB"],[365,"MEGANEURON CAP","1X10",9,"CAP"],[366,"MEGANEURON FORTE INJ","2ML",9,"INJ"],[367,"MEGANEURON NT 50","1X10",9,"TAB"],[368,"MEGANEURON NT+ 75","1X10",9,"TAB"],[369,"MEGANEURON OD +","1X10",9,"TAB"],[370,"MEGANEURON PG CAP","1X10",9,"CAP"],[371,"MEGAVOG 0.2","1X30",9,"TAB"],[372,"MEGAVOG 0.3","1X30",9,"TAB"],[373,"MEGAVOG MF 0.2/500","1X10",9,"TAB"],[374,"NEBI 2.5","1X10",9,"TAB"],[375,"NEBI 5","1X10",9,"TAB"],[376,"NEBI-AM","1X10",9,"TAB"],[377,"NEBI-H","1X10",9,"TAB"],[378,"NEBI-T","1X10",9,"TAB"],[379,"PIOSAFE MF 15/500","1X10",9,"TAB"],[380,"RABEZOL DSR CAP","1X10",9,"CAP"],[381,"S-AMLOSAFE 2.5MG","1X10",9,"TAB"],[382,"S-AMLOSAFE 5MG","1X10",9,"TAB"],[383,"SITAGLO 100","1X15",9,"TAB"],[384,"SITAGLO D","1X15",9,"TAB"],[385,"SITAGLO DM","1X10",9,"TAB"],[386,"SITAGLO DM FORTE","1X10",9,"TAB"],[387,"SITAGLO E 25/100","1X10",9,"TAB"],[388,"SITAGLO GM 1/50/1000","1X10",9,"TAB"],[389,"SITAGLO GM 2/50/1000","1X10",9,"TAB"],[390,"SITAGLO M","1X15",9,"TAB"],[391,"SITAGLO MP 1000","1X10",9,"TAB"],[392,"SITAGLO MP 500","1X10",9,"TAB"],[393,"SITAGLO MSR","1X15",9,"TAB"],[394,"TRIMEGAVOG 1","1X15",9,"TAB"],[395,"TRIMEGAVOG 2","1X15",9,"TAB"],[396,"TRIMEGAVOG FORTE 1","1X15",9,"TAB"],[397,"TRIMEGAVOG FORTE 2","1X15",9,"TAB"],[398,"ALSARTN 50MG TAB","1X10",10,"TAB"],[399,"ATCHOL 10MG TAB","1X15",10,"TAB"],[400,"ATCHOL 20MG TAB","1X10",10,"TAB"],[401,"ATCHOL 40MG TAB","1X10",10,"TAB"],[402,"ATCHOL ASP CAP","1X15",10,"CAP"],[403,"ATCHOL CV 20MG CAP","1X10",10,"CAP"],[404,"ATCHOL F","1X10",10,"TAB"],[405,"DOXOMAX OD","1X10",10,"TAB"],[406,"DOXOMAX XP TAB","1X10",10,"TAB"],[407,"DUOPIL 1/500","1X10",10,"TAB"],[408,"DUOPIL 2/500","1X10",10,"TAB"],[409,"GABANEURON 100MG TAB","1X15",10,"TAB"],[410,"GABANEURON GEL 6%","30GM",10,"TOP"],[411,"GABANEURON GOLD 100","1X10",10,"TAB"],[412,"GABANEURON GOLD 300","1X10",10,"TAB"],[413,"GABANEURON NT 100","1X15",10,"TAB"],[414,"GABANEURON NT 200","1X15",10,"TAB"],[415,"GABANEURON NT 300","1X15",10,"TAB"],[416,"GABANEURON TAB","1X15",10,"TAB"],[417,"GLYCIGON 80MG","1X10",10,"TAB"],[418,"GLYCIGON M","1X10",10,"TAB"],[419,"GLYCIGON M-SR TAB","1X10",10,"TAB"],[420,"MELOSET 3MG","1X10",10,"TAB"],[421,"O-STAT 120 CAP","1X10",10,"CAP"],[422,"PROSTAGARD 4 CAP","1X10",10,"CAP"],[423,"PROSTAGARD 8 CAP","1X10",10,"CAP"],[424,"PROSTAGARD D 4 CAP","1X10",10,"CAP"],[425,"PROSTAGARD D 8 CAP","1X10",10,"CAP"],[426,"RACECLO CAPS","1X10",10,"CAP"],[427,"SEMIGLYCIGON 40 MG","1X10",10,"TAB"],[428,"TELVAS 20 MG","1X15",10,"TAB"],[429,"TELVAS 3D","1X10",10,"TAB"],[430,"TELVAS 3D 80","1X10",10,"TAB"],[431,"TELVAS 40","1X15",10,"TAB"],[432,"TELVAS 80","1X15",10,"TAB"],[433,"TELVAS AM 40/5","1X15",10,"TAB"],[434,"TELVAS AM 80/5","1X15",10,"TAB"],[435,"TELVAS BS 2.5","1X10",10,"TAB"],[436,"TELVAS BS 5","1X10",10,"TAB"],[437,"TELVAS H 40/12.5","1X10",10,"TAB"],[438,"TELVAS H 80/12.5","1X10",10,"TAB"],[439,"TRIOPIL 1","1X10",10,"TAB"],[440,"TRIOPIL 2","1X10",10,"TAB"],[441,"VILDAGARD M 50/500","1X15",10,"TAB"],[442,"EMPATROL 10","1X10",11,"TAB"],[443,"EMPATROL 25","1X10",11,"TAB"],[444,"EMPATROL-L 10/5","1X10",11,"TAB"],[445,"EMPATROL-L 25/5","1X10",11,"TAB"],[446,"EMPATROL-LM 10/5/1000","1X10",11,"TAB"],[447,"EMPATROL-LM 25/5/1000","1X10",11,"TAB"],[448,"EMPATROL-M 12.5/500","1X10",11,"TAB"],[449,"EMPATROL-M 25/1000","1X10",11,"TAB"],[450,"EMPATROL-S 10/100","1X10",11,"TAB"],[451,"EMPATROL-S 25/100","1X10",11,"TAB"],[452,"EMPATROL-SM 10/100/1000","1X10",11,"TAB"],[453,"EMPATROL-SM 25/100/1000","1X10",11,"TAB"],[454,"GLIMIPREX 1 MG TAB","1X10",11,"TAB"],[455,"GLIMIPREX 2 MG TAB","1X10",11,"TAB"],[456,"GLIMIPREX 3 MG TAB","1X10",11,"TAB"],[457,"GLIMIPREX 4 MG TAB","1X10",11,"TAB"],[458,"GLIMIPREX MF 1/500 MG TAB","1X15",11,"TAB"],[459,"GLIMIPREX MF 2/500 MG TAB","1X15",11,"TAB"],[460,"GLIMIPREX MF FORTE 1 TAB","1X10",11,"TAB"],[461,"GLIMIPREX MF FORTE 2 TAB","1X10",11,"TAB"],[462,"GLIMIPREX SM 1 TABLETS","1X10",11,"TAB"],[463,"GLIMIPREX SM 2 TABLETS","1X10",11,"TAB"],[464,"GLUFLOZIN 10 TAB","1X15",11,"TAB"],[465,"GLUFLOZIN 5 TAB","1X15",11,"TAB"],[466,"GLUFLOZIN MF","1X10",11,"TAB"],[467,"MEGACHOLIN 500","1X10",11,"TAB"],[468,"MEGACHOLIN PLUS","1X10",11,"TAB"],[469,"TELVAS BETA 25","1X10",11,"TAB"],[470,"TELVAS BETA 50","1X10",11,"TAB"],[471,"TELVAS CT 40","1X10",11,"TAB"],[472,"TELVAS CT 80","1X10",11,"TAB"],[473,"TELVAS CT LS","1X10",11,"TAB"],[474,"TELVAS LN 40","1X10",11,"TAB"],[475,"TELVAS LN 80","1X10",11,"TAB"],[476,"TELVAS LNC 12.5","1X10",11,"TAB"],[477,"TELVAS LNC 6.25","1X10",11,"TAB"],[478,"TORSID 10 MG TAB","1X10",11,"TAB"],[479,"TORSID 20 MG TAB","1X10",11,"TAB"],[480,"TORSID 5 MG TAB","1X10",11,"TAB"],[481,"TORSID PLUS 10/50 TAB","1X10",11,"TAB"],[482,"TORSID PLUS 20/50 TAB","1X10",11,"TAB"],[483,"TORSID PLUS LS 10/27","1X10",11,"TAB"],[484,"TRIGLIMIPREX 1 TAB","1X10",11,"TAB"],[485,"TRIGLIMIPREX 2 TAB","1X10",11,"TAB"],[486,"AVANXIT-FN TAB","1X10",12,"TAB"],[487,"AVTRIL 0.25 MD TAB","1X10",12,"TAB"],[488,"AVTRIL 0.5 MD TAB","1X10",12,"TAB"],[489,"AVTRIL 0.75 MD TAB","1X10",12,"TAB"],[490,"AVTRIL-1 MD TAB","1X10",12,"TAB"],[491,"AVTRIL-2 MD TAB","1X10",12,"TAB"],[492,"ETZEN-10","1X10",12,"TAB"],[493,"ETZEN-5 TAB","1X10",12,"TAB"],[494,"GABALAC-100 TAB","1X10",12,"TAB"],[495,"GABALAC-300 TAB","1X10",12,"TAB"],[496,"GABALAC-NT 100 TAB","1X10",12,"TAB"],[497,"GABALAC-NT 200 TAB","1X10",12,"TAB"],[498,"GABALAC-NT 400 TAB","1X10",12,"TAB"],[499,"NERVIMAX INJ","2ML",12,"INJ"],[500,"NERVIMAX TAB","1X10",12,"TAB"],[501,"NUVOFREE TAB","1X10",12,"TAB"],[502,"NV-MAX INJ","2ML",12,"INJ"],[503,"NV-MAX TAB","1X10",12,"TAB"],[504,"QUTINEXT-25 TAB","1X10",12,"TAB"],[505,"QUTINEXT 50 TAB","1X10",12,"TAB"],[506,"TAPXEL-50ER TAB","1X10",12,"TAB"],[507,"TREMFREE-25 TAB","1X10",12,"TAB"],[508,"TREMFREE-50 TAB","1X10",12,"TAB"],[509,"ACEVEL-NC","1X10",13,"TAB"],[510,"AXINERVE-P","1X10",13,"TAB"],[511,"AXINERV-NP","1X10",13,"TAB"],[512,"AXIRAB-A CAP","1X10",13,"CAP"],[513,"CARCIVEL TAB","1X15",13,"TAB"],[514,"CEFTICA-250","1X10",13,"TAB"],[515,"CINETOR-MR","1X10",13,"TAB"],[516,"CINETOR-P","1X10",13,"TAB"],[517,"CINETOR-PG TAB","1X10",13,"TAB"],[518,"CISABONE TAB","1X10",13,"TAB"],[519,"CUMBAK-D TAB","1X10",13,"TAB"],[520,"FLEXIMORE GEL","30GM",13,"TOP"],[521,"FLEXIMORE INJ","2ML",13,"INJ"],[522,"LACTILAX POWDER","90G",13,"PWD"],[523,"MYOSTAT INJ","2ML",13,"INJ"],[524,"RESTOVIS 0.25","1X10",13,"TAB"],[525,"RESTOVIS-D TAB","1X10",13,"TAB"],[526,"ROZEDEX 200 MG","1X10",13,"TAB"],[527,"STANAC-PT","1X10",13,"TAB"],[528,"CENTRIKAST-LC TAB","1X10",14,"TAB"],[529,"CENTRIPALM TAB","1X10",14,"TAB"],[530,"CENXIT FN TAB","1X10",14,"TAB"],[531,"GBCENT NT 100 TAB","1X10",14,"TAB"],[532,"GBCENT NT TAB","1X10",14,"TAB"],[533,"MIGRESIUM TAB","1X10",14,"TAB"],[534,"NUJOICE INJ","1X10",14,"INJ"],[535,"NUJOICE K27","1X10",14,"TAB"],[536,"NUJOICE TAB","1X10",14,"TAB"],[537,"NUJOICE TAB.","1X10",14,"TAB"],[538,"PENZOCENT 40 TAB","1X10",14,"TAB"],[539,"SEZARFREE TAB","1X15",14,"TAB"],[540,"ASCORIL C SYP","120ML",15,"SYP"],[541,"ASCORIL D JUNIOR","60ML",15,"TAB"],[542,"ASCORIL D+ SYP","100ML",15,"SYP"],[543,"ASCORIL + EXPECTORANT","120ML",15,"TAB"],[544,"ASCORIL FLU SYP","60ML",15,"SYP"],[545,"ASCORIL LS DROPS","15ML",15,"DRP"],[546,"ASCORIL LS JUNIOR 100ML","100ML",15,"TAB"],[547,"ASCORIL LS JUNIOR SYP","60ML",15,"SYP"],[548,"ASCORIL LS SYP","100ML",15,"SYP"],[549,"AZIFINE 100 MG SUSP","15ML",15,"TAB"],[550,"AZIFINE 200 MG SUSP","15ML",15,"TAB"],[551,"AZIFINE + 250 TAB","1X10",15,"TAB"],[552,"AZIFINE + 500","1X5",15,"TAB"],[553,"BILAZAP M TAB","1X10",15,"TAB"],[554,"CANDID B CREAM","10GM",15,"TOP"],[555,"CANDID B LOTION","30ML",15,"TAB"],[556,"CANDID CREAM","30GM",15,"TOP"],[557,"CANDID DUSTING POWDER","120GM",15,"PWD"],[558,"CANDID DUSTING POWDER","60GM",15,"PWD"],[559,"CANDID LOTION","30ML",15,"TAB"],[560,"CANDID TV SUSP","75ML",15,"TAB"],[561,"CANDID V3 TAB","1X3",15,"TAB"],[562,"CANDID-V6 TAB","1X60",15,"TAB"],[563,"CANDID V GEL","30GM",15,"TOP"],[564,"CANDITRAL SB 130 MG CAP","1X10",15,"CAP"],[565,"CANDITRAL SB 65 MG CAP","1X10",15,"CAP"],[566,"NEBZMART B 0.5 MG","1X8",15,"TAB"],[567,"NEBZMART BL","1X8",15,"TAB"],[568,"NEBZMART-IL SMARTULES","1X8",15,"TAB"],[569,"TELMA 20","1X15",16,"TAB"],[570,"TELMA 20 30TAB","1X30",16,"TAB"],[571,"TELMA 40 30TAB","1X30",16,"TAB"],[572,"TELMA 40 TAB","1X15",16,"TAB"],[573,"TELMA 80","1X15",16,"TAB"],[574,"TELMA-ACT 40/5/12.5","1X15",16,"TAB"],[575,"TELMA-ACT 40/5/6.25","1X15",16,"TAB"],[576,"TELMA-AM","1X15",16,"TAB"],[577,"TELMA AM 80","1X30",16,"TAB"],[578,"TELMA-CT 40/12.5","1X15",16,"TAB"],[579,"TELMA-CT 40/6.25","1X15",16,"TAB"],[580,"GLIMULIN 1","1X10",17,"TAB"],[581,"GLIMULIN 2","1X10",17,"TAB"],[582,"GLIMULIN MV 2","1X10",17,"TAB"],[583,"SITAZIT 100","1X10",17,"TAB"],[584,"SITAZIT-D 5/50","1X10",17,"TAB"],[585,"SITAZIT-DM ER 100/10/1000","1X10",17,"TAB"],[586,"SITAZIT-DM ER 100/10/500","1X10",17,"TAB"],[587,"SITAZIT-M 50/1000","1X10",17,"TAB"],[588,"TELMA-AMH 40","1X15",17,"TAB"],[589,"TELMA-BS 2.5","1X10",17,"TAB"],[590,"TELMA-BS 5","1X10",17,"TAB"],[591,"TELMA H","1X15",17,"TAB"],[592,"TELMA H 80","1X30",17,"TAB"],[593,"AZEX-250 TAB","1X6",18,"TAB"],[594,"AZEX-500 TAB","1X3",18,"TAB"],[595,"AZEX-XL 100","30ML",18,"TAB"],[596,"AZEX-XL 200 SYP","30ML",18,"SYP"],[597,"BIFAS-AQUA SUSP","5ML",18,"TAB"],[598,"BIFIAS-11","1X10",18,"TAB"],[599,"CALCIOSTEON TAB","1X15",18,"TAB"],[600,"DUOFYLIN CAP","1X10",18,"CAP"],[601,"DUOFYLIN SYRUP","60ML",18,"SYP"],[602,"ENZOTIL SYP","100ML",18,"SYP"],[603,"FEVIZA-DS SUSP","60ML",18,"TAB"],[604,"FEVIZA PLUS SYP","100ML",18,"SYP"],[605,"HIDOB CAP","1X10",18,"CAP"],[606,"HIGAZOL-NM CREAM","15GM",18,"TOP"],[607,"HILEFLOX-500","1X5",18,"TAB"],[608,"HILEFLOX-750","1X5",18,"TAB"],[609,"HINEFLOX 200","1X10",18,"TAB"],[610,"HINEMOX TAB","1X5",18,"TAB"],[611,"HINEOFLOX O","1X10",18,"TAB"],[612,"HIVOX 600MG","1X10",18,"TAB"],[613,"LEVOSAFE SYP","30ML",18,"SYP"],[614,"MONTICEF-LC KID","1X10",18,"TAB"],[615,"MONTISAFE-LC","1X10",18,"TAB"],[616,"PAXIA-200","1X10",18,"TAB"],[617,"PAXIA-50 DRY SYP","30ML",18,"SYP"],[618,"PROTANCE SYRUP","150NL",18,"SYP"],[619,"SUTAB 300","1X15",18,"TAB"],[620,"TAMNIC-0.4","1X10",18,"TAB"],[621,"TAMNIC-D CAP","1X10",18,"CAP"],[622,"VIZOR SYRUP","100ML",18,"SYP"],[623,"VIZOR TAB","1X10",18,"TAB"],[624,"ZYZINC SYRUP","60ML",18,"SYP"],[625,"CALCULATE","1X15",19,"TAB"],[626,"DIBOTAB-M 100/500","1X10",19,"TAB"],[627,"DIBOTAB TRIO TAB","1X10",19,"TAB"],[628,"PROTANCE GEL","150ML",19,"TOP"],[629,"TAMPIL-04 CAP","1X10",19,"CAP"],[630,"TAMPIL-D CAP","1X10",19,"CAP"],[631,"YOGAMET-GM1 TAB","1X10",19,"TAB"],[632,"YOGAMET-GM2 TAB","1X10",19,"TAB"],[633,"YOGAMET-GMP1","1X10",19,"TAB"],[634,"YOGAMET-GMP2","1X10",19,"TAB"],[635,"YOGAMIN-M75","1X10",19,"TAB"],[636,"YOGAPROL-25 TAB","1X10",19,"TAB"],[637,"YOGAPROL 50","1X10",19,"TAB"],[638,"YOGAROSE F-10","1X10",19,"TAB"],[639,"YOGAROSE GOLD-10 CAP","1X10",19,"CAP"],[640,"YOGAROS GOLD-20 CAP","1X10",19,"CAP"],[641,"YOGATEL-20 TAB","1X15",19,"TAB"],[642,"YOGATEL-40 TAB","1X15",19,"TAB"],[643,"YOGATEL AM 40","1X15",19,"TAB"],[644,"YOGATEL-H 40","1X15",19,"TAB"],[645,"ALKANIL SYRUP","100ML",20,"SYP"],[646,"CHOLERGOL TAB","1X10",20,"TAB"],[647,"CLAMOX 625","1X10",20,"TAB"],[648,"CONOS-25","1X10",20,"TAB"],[649,"CONOS-SF LINCTUS","100ML",20,"TAB"],[650,"DICARB SYRUP","100ML",20,"SYP"],[651,"DICARB TAB","1X10",20,"TAB"],[652,"INGAHIST LS 100ML","100ML",20,"TAB"],[653,"MGR-10 TAB","1X10",20,"TAB"],[654,"MGR-5 TAB","1X10",20,"TAB"],[655,"MIGRANIL EC TAB","1X10",20,"TAB"],[656,"NXDP-250","1X10",20,"TAB"],[657,"PSYLAX CAP 1X60","CAP",20,"CAP"],[658,"BLOCPRO-T 5","1X10",21,"TAB"],[659,"GLYCINORM-40 TAB","1X15",21,"TAB"],[660,"GLYCINORM-80 TAB","1X15",21,"TAB"],[661,"GLYCINORM-M 30 OD TAB","1X10",21,"TAB"],[662,"GLYCINORM-M 60 OD TAB","1X10",21,"TAB"],[663,"GLYCINORM-M 80 TAB","1X15",21,"TAB"],[664,"GLYCINORM-OD 30 TAB","1X15",21,"TAB"],[665,"GLYCINORM-OD 60 TAB","1X15",21,"TAB"],[666,"GLYCINORM TOTAL-30 TAB","1X15",21,"TAB"],[667,"RAMCOR-2.5 TAB","1X10",21,"TAB"],[668,"RAMCOR-5 TAB","1X10",21,"TAB"],[669,"RAMCOR-H 5 TAB","1X10",21,"TAB"],[670,"CTD 12.5","1X15",22,"TAB"],[671,"CTD-6.25","1X15",22,"TAB"],[672,"CTD-AZ 12.5/40 TAB","1X10",22,"TAB"],[673,"CTD-C 12.5/10","1X10",22,"TAB"],[674,"CTD-C 6.25/10 TAB","1X10",22,"TAB"],[675,"CTD-L 12.50/50 TAB","1X10",22,"TAB"],[676,"CTD-L 6.25/50 TAB","1X10",22,"TAB"],[677,"CTD-M 12.5/50","1X10",22,"TAB"],[678,"CTD M 6.25/25","1X10",22,"TAB"],[679,"CTD-M 6.25/50 TAB","1X10",22,"TAB"],[680,"CTD-MT 12.5/25/40","1X10",22,"TAB"],[681,"CTD-MT 6.25/25/40","1X10",22,"TAB"],[682,"CTD-MT 6.25/50/40","1X10",22,"TAB"],[683,"CTD-O 6.25/20 TAB","1X10",22,"TAB"],[684,"CTD-O 6.25/40 TAB","1X10",22,"TAB"],[685,"CTD-T 12.50/20 TAB","1X15",22,"TAB"],[686,"CTD-T 12.50/80 TAB","1X10",22,"TAB"],[687,"CTD-T 12.5/40","1X15",22,"TAB"],[688,"CTD-T 6.25/20 TAB","1X15",22,"TAB"],[689,"CTD-T 6.25/40","1X15",22,"TAB"],[690,"CTD-T 6.25/80 TAB","1X15",22,"TAB"],[691,"CTD-T AM 12.50/40/5 TAB","1X10",22,"TAB"],[692,"CTD-T AM 12.50/80/5","1X10",22,"TAB"],[693,"CTD-T AM 6.25/40/5 TAB","1X10",22,"TAB"],[694,"ISORDIL 5","1X10",22,"TAB"],[695,"XTOR-10 TAB","1X10",22,"TAB"],[696,"XTOR-80 TAB","1X10",22,"TAB"],[697,"XTOR-F TAB","1X10",22,"TAB"],[698,"ETOVA 400","1X10",23,"TAB"],[699,"ETOVA-ER 400","1X10",23,"TAB"],[700,"ETOVA ER 600","1X10",23,"TAB"],[701,"ETOVA-MR 400/4","1X10",23,"TAB"],[702,"IGURATI 25","1X10",23,"TAB"],[703,"LEFNO-10 TAB","1X10",23,"TAB"],[704,"LEFNO-20","1X10",23,"TAB"],[705,"SAAZ 500","1X10",23,"TAB"],[706,"SAAZ DS TAB","1X10",23,"TAB"],[707,"FOLITRAX-10","1X5",24,"TAB"],[708,"FOLITRAX 15MG","1X5",24,"TAB"],[709,"FOLITRAX-2.5","1X10",24,"TAB"],[710,"FOLITRAX-5","1X10",24,"TAB"],[711,"FOLITRAX 7.5","1X10",24,"TAB"],[712,"FOLITRAX 7.5 TABLET","1x10",24,"TAB"],[713,"HCQS-200","1X15",24,"TAB"],[714,"HCQS-300","1X15",24,"TAB"],[715,"CUTISOFT CREAM","15GM",25,"TOP"],[716,"ACE-REVELOL 25/2.5 TAB","1X10",26,"TAB"],[717,"ACE-REVELOL 50/5 TAB","1X10",26,"TAB"],[718,"REVELOL-AM 25/2.5 TAB","1X15",26,"TAB"],[719,"REVELOL-AM 25/5","1X10",26,"TAB"],[720,"REVELOL-AM 50/5","1X15",26,"TAB"],[721,"REVELOL-XL 25 TAB","1X15",26,"TAB"],[722,"REVELOL-XL 50 TAB","1X15",26,"TAB"],[723,"TEL REVELOL 40/25 TAB","1X10",26,"TAB"],[724,"TEL REVELOL 40/50 TAB","1X10",26,"TAB"],[725,"SUITGLIP-D 50/5","1X10",27,"TAB"],[726,"TELMINORM-AM","1X10",27,"TAB"],[727,"TIKLEEN-90","1X10",27,"TAB"],[728,"GLYREE M1 TAB","1X10",28,"TAB"],[729,"GLYREE M2 TAB","1X10",28,"TAB"],[730,"GLYREE MV1 TAB","1X10",28,"TAB"],[731,"GLYREE MV2 TAB","1X10",28,"TAB"],[732,"RXTOR-F 10","1X10",28,"TAB"],[733,"RXTOR GOLD 10","1X10",28,"TAB"],[734,"RXTOR GOLD 20","1X10",28,"TAB"],[735,"HYQ 200","1X10",29,"TAB"],[736,"HYQ 300","1X10",29,"TAB"],[737,"HYQ 400","1X10",29,"TAB"],[738,"T2C 10","1X15",29,"TAB"],[739,"T2C 5","1X15",29,"TAB"],[740,"T2C M 10-1000","1X15",29,"TAB"],[741,"T2C M 10-500","1X15",29,"TAB"],[742,"VALDIFF 50","1X15",29,"TAB"],[743,"VALDIFF-M 1000","1X15",29,"TAB"],[744,"VALDIFF-M 500","1X15",29,"TAB"],[745,"VALDIFF-OD 100","1X10",29,"TAB"],[746,"BROMHEXINE ELIXIR","120 ML",30,"TAB"],[747,"BULARID-M TAB","1X10",30,"TAB"],[748,"NEMOCID SYP","10ML",30,"SYP"],[749,"NEMOCID TAB","1X3",30,"TAB"],[750,"OLFI-POD 200/200 TAB","1X10",30,"TAB"],[751,"PERINORM CD CAP","1X10",30,"CAP"],[752,"PERINORM INJ","20ML",30,"INJ"],[753,"PERINORM INJ","2ML",30,"INJ"],[754,"PERINORM SYRUP","60ML",30,"SYP"],[755,"PERINORM TAB","1X10",30,"TAB"],[756,"PROTOCHEK 40MG","1X15",30,"TAB"],[757,"PROTOCHEK DSR","1X10",30,"TAB"],[758,"RELEDOL GEL","30GM",30,"TOP"],[759,"SOLVIN-DX SYRUP","100ML",30,"SYP"],[760,"SOLVIN-EX SYP","100ML",30,"SYP"],[761,"TENORIC-25 TAB","1X10",30,"TAB"],[762,"MOVICAM NT","1X15",31,"TAB"],[763,"MOVICAM NT FORTE","1X10",31,"TAB"],[764,"SUPRAL-D","1X15",31,"TAB"],[765,"SUPRAL-XT","1X15",31,"TAB"],[766,"BRIPCA-25","1X14",32,"TAB"],[767,"BRIPCA-50 TAB","1X14",32,"TAB"],[768,"CALCONSTA-D3","1ML",32,"TAB"],[769,"OZAPIN-MD 10 TAB","1X10",32,"TAB"],[770,"OZAPIN-MD 2.5 TAB","1X10",32,"TAB"],[771,"OZAPIN-MD 5 TAB","1X10",32,"TAB"],[772,"OZEPAM 0.5 TAB","1X10",32,"TAB"],[773,"PARI 10","1X15",32,"TAB"],[774,"PARI 20","1X15",32,"TAB"],[775,"PARI CR-12.50 TAB","1X15",32,"TAB"],[776,"PARI CR-25 TAB","1X15",32,"TAB"],[777,"PARI-CR 37.5","1X15",32,"TAB"],[778,"PARI CR PLUS TAB","1X15",32,"TAB"],[779,"PEG-NT LITE","1X15",32,"TAB"],[780,"PEG-NT TAB","1X15",32,"TAB"],[781,"PEG SR M 75","1X10",32,"TAB"],[782,"RECITA 10","1X10",32,"TAB"],[783,"RECITA FORTE TAB","1X15",32,"TAB"],[784,"RECITA-LD TAB","1X10",32,"TAB"],[785,"RECITA LITE TAB","1X15",32,"TAB"],[786,"VIPCA-10 TAB","1X10",32,"TAB"],[787,"EPICTAL-INJ","5ML",33,"INJ"],[788,"PEG SR 75","1X10",33,"TAB"],[789,"QUEL-25","1X10",33,"TAB"],[790,"BACILON CAP","1X10",34,"CAP"],[791,"BACILON LIQ","6BOTTLES",34,"TAB"],[792,"FASTCLAV-125 DRY SYP","30ML",34,"SYP"],[793,"FASTCLAV-250 TAB","1X10",34,"TAB"],[794,"FASTCLAV 500","1X10",34,"TAB"],[795,"FOLOUP-100 DT TAB","1X10",34,"TAB"],[796,"FOLOUP 200 MG TAB","1X10",34,"TAB"],[797,"FOLOUP-50 DS SYRUP","30ML",34,"SYP"],[798,"FOLOUP-CV 200 TAB","1X10",34,"TAB"],[799,"FOLOUP-CV 50 SYP","30ML",34,"SYP"],[800,"FOLOUP DROPS 3G/","10ML",34,"DRP"],[801,"KEFTAGARD-1500","VIAL",34,"INJ"],[802,"LACTAGARD-1500 ING","VIAL",34,"INJ"],[803,"OLFICEF TAB","1X10",34,"TAB"],[804,"PACIMOL-120 SYP","60ML",34,"SYP"],[805,"PACIMOL-500 TAB","1X15",34,"TAB"],[806,"PACIMOL-650 TAB","1X15",34,"TAB"],[807,"PACIMOL ACTIVE","1X15",34,"TAB"],[808,"PACIMOL DROPS","15ML",34,"DRP"],[809,"PACIMOL DS SYP","60ML",34,"SYP"],[810,"PACIMOL-IV","100ML",34,"TAB"],[811,"PACIMOL-MF 125 SYRUP","60ML",34,"SYP"],[812,"PACIMOL-MF 250 SYRUP","60ML",34,"SYP"],[813,"PACIMOL MF TAB","1X10",34,"TAB"],[814,"TAZOFAST-4.50GM INJ","1INJ",34,"INJ"],[815,"LARIAGO-DS TAB","1X5",35,"TAB"],[816,"LARIAGO INJ 2ML","2ML",35,"INJ"],[817,"LARIAGO INJ 30ML","30ML",35,"INJ"],[818,"LARIAGO INJ 5ML","5ML",35,"INJ"],[819,"LARIAGO SUSP","120ML",35,"TAB"],[820,"LARIAGO TAB","1X10",35,"TAB"],[821,"LARINATE-120 INJ","15ML",35,"INJ"],[822,"LARINATE-60 INJ 1","VIAL",35,"INJ"],[823,"MALIRID-DS TAB","1X7",35,"TAB"],[824,"MALIRID TAB","1X7",35,"TAB"],[825,"BLOCACID-D","1X15",36,"TAB"],[826,"BLOCACID TAB","1X15",36,"TAB"],[827,"RAPICLAV-625 TAB","1X10",36,"TAB"],[828,"RAPICLAV DRY SYRUP","30ML",36,"SYP"],[829,"RAPICLAVE 375","1X10",36,"TAB"],[830,"ZERODOL CR","1X10",36,"TAB"],[831,"ZERODOL FPS SPRAY","30ML",36,"TAB"],[832,"ZERODOL GEL","30GRAM",36,"TOP"],[833,"ZERODOL MR","1X10",36,"TAB"],[834,"ZERODOL-P TAB","1X10",36,"TAB"],[835,"ZERODOL PT TAB","1X10",36,"TAB"],[836,"ZERODOL SP","1X10",36,"TAB"],[837,"ZERODOL SPAS","1X10",36,"TAB"],[838,"ZERODOL TAB","1X10",36,"TAB"],[839,"ZERODOL-TC TAB","1X10",36,"TAB"],[840,"ZERODOL TH4","1X10",36,"TAB"],[841,"ZERODOL TH 8","1X10",36,"TAB"],[842,"ZERODOL TH MAX 4","1X10",36,"TAB"],[843,"ZERODOL TH MAX 8","1X10",36,"TAB"],[844,"ACERA-D CAP","1X10",37,"CAP"],[845,"AZIBACT 100 READYMIX","15ML",37,"TAB"],[846,"AZIBACT 200 READYMIX","15ML",37,"TAB"],[847,"AZIBACT-250 TAB","1X10",37,"TAB"],[848,"AZIBACT-500 TAB","1X5",37,"TAB"],[849,"AZIBACT-KID TAB","1X3",37,"TAB"],[850,"AZIBACT LR 100MG SYP","30ML",37,"SYP"],[851,"AZIBACT LR 200 SYP","30ML",37,"SYP"],[852,"PERISET 2 ML","2ML",37,"TAB"],[853,"PERISET 4ML INJ","4ML",37,"INJ"],[854,"PERISET-MD TAB","1X10",37,"TAB"],[855,"PERISET SYRUP","30ML",37,"SYP"],[856,"RXPLUS CAP","1X15",37,"CAP"],[857,"SOLVINCOLD AF DROP 1X","15ML",37,"DRP"],[858,"SOLVINCOLD AF SYP","60ML",37,"SYP"],[859,"SOLVINCOLD DROP 15ML","15ML",37,"DRP"],[860,"SOLVINCOLD DS SYP","60ML",37,"SYP"],[861,"SOLVINCOLD SYP 1X","60ML",37,"SYP"],[862,"SOLVIN COLD TAB.","1X10",37,"TAB"],[863,"SOLVIN LS JUNIOR","100ML",37,"TAB"],[864,"SOLVIN LS SYRUP","100ML",37,"SYP"],[865,"SOLVIN-NASAL SPRAY","20ML",37,"TAB"],[866,"SOLVIN OD TAB","1X10",37,"TAB"],[867,"SOLVIN VAPOCAPS","1X10",37,"CAP"],[868,"VINICOR AM 25/2.5","1X10",37,"TAB"],[869,"VINICOR-AM 25/2.5 TAB","1X10",37,"TAB"],[870,"VINICOR AM 25/5","1X10",37,"TAB"],[871,"VINICOR-AM 25/5 TAB","1X10",37,"TAB"],[872,"VINICOR-AM 50/5","1X10",37,"TAB"],[873,"VINICOR-D 25","1X10",37,"TAB"],[874,"VINICOR-D 50","1X10",37,"TAB"],[875,"VINICOR XL 25","1X10",37,"TAB"],[876,"VINICOR XL 50","1X10",37,"TAB"],[877,"CRANPAC D TAB","1X10",38,"TAB"],[878,"DROLGAN TAB","1X10",38,"TAB"],[879,"MIRBEG 25","1X10",38,"TAB"],[880,"MIRBEG 50","1X10",38,"TAB"],[881,"RAPILIF-8","1X15",38,"TAB"],[882,"RAPILIF-D 8","1X10",38,"TAB"],[883,"RAPILIFE-M 25","1KIT",38,"TAB"],[884,"RAPILIFE-M 50 KIT","",38,"TAB"],[885,"MULMINA AMLA ORANGE","200ML",39,"TAB"],[886,"MULMINA APPLE","200ML",39,"TAB"],[887,"MULMINA D MANGO","200ML",39,"TAB"],[888,"MULMINA MANGO.","200ML",39,"TAB"],[889,"ONEL APPLE DRINK","200ML",39,"TAB"],[890,"ONEL ORANGE DRINK","200ML",39,"TAB"],[891,"INDOCAP P","1X10",40,"CAP"],[892,"INDOCAP SR CAP","1X10",40,"CAP"],[893,"J P TONE INJ","2ML",40,"INJ"],[894,"DOXYPAL DR-L CAP","1X10",41,"CAP"],[895,"ECLONAC-SP","1X10",41,"TAB"],[896,"FINEASE TAB","1X10",41,"TAB"],[897,"LYCORED SOFTGEL","1X10",41,"TOP"],[898,"LYCORED SYP","200ML",41,"SYP"],[899,"MAINTANE 250 INJ","1ML",41,"INJ"],[900,"MAINTANE 500 INJ","2ML",41,"INJ"],[901,"METADAC 25 INJ","1ML",41,"INJ"],[902,"METADEC 50 INJ","1ML",41,"INJ"],[903,"PARVOCOX 2MG CAP","1X10",41,"CAP"],[904,"QUEEZY ER TAB","1X10",41,"TAB"],[905,"TRIVITALIN TAB","1X10",41,"TAB"],[906,"EUKORMA PLUS CREAM","15GM",42,"TOP"],[907,"EUKROMA CREAM","20GM",42,"TOP"],[908,"ITRATOP 100","1X10",42,"TAB"],[909,"ITRATOP 200 CAP","1X10",42,"CAP"],[910,"JP TONE ACTIVE SYP","200ML",42,"SYP"],[911,"JP TONE JUNIOR","200ML",42,"TAB"],[912,"KIDYRUB","30GM",42,"TAB"],[913,"KTC SOAP","75GM",42,"TAB"],[914,"KTC SOLOUTION","100ML",42,"TAB"],[915,"LEMOCOLD DROPS","15ML",42,"DRP"],[916,"LEMOCOLD SYRUP","60ML",42,"SYP"],[917,"LEMOLINCTUS-PD SYP","60ML",42,"SYP"],[918,"LEMOLINCTUS PLUS SYP","60ML",42,"SYP"],[919,"MOSKING BABY","75GM",42,"TAB"],[920,"NAT-KROMA","20G",42,"TAB"],[921,"OREX-LO","10GM",42,"TAB"],[922,"PNV NEW","1X10",42,"TAB"],[923,"PRU-10","1X10",42,"TAB"],[924,"PRU-25","1X10",42,"TAB"],[925,"PRU DROPS","15ML",42,"DRP"],[926,"PRU SYP","100ML",42,"SYP"],[927,"SUNKROMA LIP BALM 4.","8GM",42,"TAB"],[928,"TENDRONE 1% CREAM","15GM",42,"TOP"],[929,"TENDRONE 1% LOTION","30ML",42,"TAB"],[930,"TINILOX MPS SUSP","60ML",42,"TAB"],[931,"TINILOX MPS TAB","1X10",42,"TAB"],[932,"VENTIPHYLLINE FORTE TAB","1X10",42,"TAB"],[933,"VENTIPHYLLINE-LS JUNIOR SYP","60ML",42,"SYP"],[934,"VENTIPHYLLINE PD SYP","60ML",42,"SYP"],[935,"VENTISOL JR SYP","60ML",42,"SYP"],[936,"VENTOBIL-M TAB","1X10",42,"TAB"],[937,"VENTPHYLLINE TAB","1X10",42,"TAB"],[938,"ZINFATE + TAB","1X10",42,"TAB"],[939,"ZINFATE TOTAL","1X15",42,"TAB"],[940,"ACIDART CAP","1X10",43,"CAP"],[941,"B HOLD TAB","1X15",43,"TAB"],[942,"BIOMYCETIN EAR DROP","5ML",43,"DRP"],[943,"BOTROCLOT TOPICAL","15ML",43,"TAB"],[944,"BOTROPASE INJ","1ML",43,"INJ"],[945,"BOTROSTAT TAB","1X10",43,"TAB"],[946,"CIDAZOLE SUSPENSION","10ML",43,"TAB"],[947,"DART 650","1X10",43,"TAB"],[948,"DART TAB","1X15",43,"TAB"],[949,"DOLODART DS SYP","60ML",43,"SYP"],[950,"ELEMETAL F SYRUP","200ML",43,"SYP"],[951,"MULMIN 100 ML SYRUP","100ML",43,"SYP"],[952,"MULMIN 200ML SYRUP","200ML",43,"SYP"],[953,"MULMIN PRO V 200GM","200GM",43,"TAB"],[954,"MULMIN PRO V 20 GM","10SACHETS",43,"PWD"],[955,"MYNBERRYS COMPOUND","250ML",43,"TAB"],[956,"PANTHER DX 100 ML SYP","100ML",43,"SYP"],[957,"PANTHER DX SYP","50ML",43,"SYP"],[958,"PANTHOR SYP","100ML",43,"SYP"],[959,"RIBONYL TAB 500MG","1X3",43,"TAB"],[960,"SPASMODART","1X15",43,"TAB"],[961,"TALSIL FORTE SUSPENSION","200ML",43,"TAB"],[962,"TALSIL FORTE TAB","1X10",43,"TAB"],[963,"ANXITALO 10 TAB","1X10",44,"TAB"],[964,"ANXITALO 5 TAB","1X10",44,"TAB"],[965,"ANXITALO LITE TAB","1X10",44,"TAB"],[966,"ANXITALO PLUS TAB","1X10",44,"TAB"],[967,"CAPTIMAX-K2 TAB","1X10",44,"CAP"],[968,"CEFRIS 250 TAB","1X10",44,"TAB"],[969,"CEFRIS 500 TAB","1X10",44,"TAB"],[970,"CINRIS-D TAB","1X10",44,"TAB"],[971,"CITINEW-P TAB","1X10",44,"TAB"],[972,"DEVALRIS-OD 250 TAB","1X10",44,"TAB"],[973,"DEVALRIS-OD 500 TAB","1X10",44,"TAB"],[974,"GABAIRIS 100 TAB","1X10",44,"TAB"],[975,"GABAIRIS GEL","30GM",44,"TOP"],[976,"GABAIRIS-NT 100 TAB","1X10",44,"TAB"],[977,"GABAIRIS-NT 200","1X10",44,"TAB"],[978,"GABAIRIS-NT TAB","1X10",44,"TAB"],[979,"IRIS D3 60K TAB","1X4",44,"TAB"],[980,"IRISTA-XT TAB","1X10",44,"TAB"],[981,"LAIVIT D3 TAB","1X10",44,"TAB"],[982,"LAIVIT SYR","200 ML",44,"TAB"],[983,"LICOXIA-MR TAB","1X10",44,"TAB"],[984,"LICOXIA-P","1X10",44,"TAB"],[985,"NAPRARIS-D 250 TAB","1X10",44,"TAB"],[986,"NAPRARIS-D TAB","1X10",44,"TAB"],[987,"NERVIRIS-CD3 TAB","1X10",44,"TAB"],[988,"PEXORIS-12.5 TAB","1X10",44,"TAB"],[989,"PEXORIS-25 TAB","1X10",44,"TAB"],[990,"RABORIS-20 TAB","1X10",44,"TAB"],[991,"RABORIS DSR TAB","1X10",44,"TAB"],[992,"RABORIS-IV","VIAL",44,"INJ"],[993,"RISCORT-6","1X10",44,"TAB"],[994,"ROZUSIS-20 TAB","1X10",44,"TAB"],[995,"ROZUSIS GOLD 10 CAP","1X10",44,"CAP"],[996,"ROZUSIS-GOLD 20 CAP","1X10",44,"CAP"],[997,"EMESETRON-4MD","1X10",45,"TAB"],[998,"HEPALYZO SF SYRP","200ML",45,"TAB"],[999,"HEPALYZO SYRUP","200ML",45,"SYP"],[1000,"MARSUS-P","1X10",45,"TAB"],[1001,"MARSUS-T TAB","1X10",45,"TAB"],[1002,"MAXICIN-O","1X10",45,"TAB"],[1003,"NAUSEAT-MD TAB","1X10",45,"TAB"],[1004,"ODOPOD CV","1X10",45,"TAB"],[1005,"PACKTRAL TAB","1X10",45,"TAB"],[1006,"PAKLAX SUSPENSION","200ML",45,"TAB"],[1007,"ROKSHEL CAP","1X10",45,"CAP"],[1008,"ANABRO AB TAB","1X10",46,"TAB"],[1009,"CEFITROL-O TAB","1X10",46,"TAB"],[1010,"CEFTNIL CV TAB","1X10",46,"TAB"],[1011,"CRAMVIT TAB","1X10",46,"TAB"],[1012,"CREMASURE SUSP","200ML",46,"TAB"],[1013,"LIRIFAX-400 TAB","1X10",46,"TAB"],[1014,"MINERZYME CAP","1X10",46,"CAP"],[1015,"NUNITRO-100SR TAB","1X10",46,"TAB"],[1016,"PUREZZ POWDER","200GM",46,"PWD"],[1017,"RUTRIB TAB 10*10","1X10",46,"TAB"],[1018,"SOBE-D CAPSULES","1X10",46,"CAP"],[1019,"SOBE-LS CAP","1X10",46,"CAP"],[1020,"UDIFYLE 300 MG","1X10",46,"TAB"],[1021,"URISALMAX-MB6 SYRUP","200ML",46,"SYP"],[1022,"URISA TAB","1X10",46,"TAB"],[1023,"ZINCOPRIDE CAP","1X10",46,"CAP"],[1024,"ZINCOPRIDE SYRUP","200 ML",46,"SYP"],[1025,"CALCINOL D1000 SACH 6.","7GM",47,"TAB"],[1026,"CALCINOL D SYP","200ML",47,"SYP"],[1027,"ELIXIR NEOGADINE SY","300ML",47,"TAB"],[1028,"ELIXIR NEOGADINE SYRP","450ML",47,"TAB"],[1029,"FRUCTODEX SALIN","500ML",47,"TAB"],[1030,"FRUCTODEX WATER","500ML",47,"TAB"],[1031,"HEPATOGLOBINE CAP","1X30",47,"CAP"],[1032,"HEPATOGLOBINE SYP","300ML",47,"SYP"],[1033,"HEPATOGLOBINE XP TAB","1X10",47,"TAB"],[1034,"ISOFALVE CR","1X10",47,"TAB"],[1035,"NEOGADINE MIKROS","100ML",47,"TAB"],[1036,"NEOGADINE SG","300ML",47,"TAB"],[1037,"NEOPEPTIN CAP","1X10",47,"CAP"],[1038,"NEOPEPTINE DROP","15ML",47,"DRP"],[1039,"NEOPEPTINE FORTE SYP","60ML",47,"SYP"],[1040,"NEOPEPTINE LIQUID","100ML",47,"TAB"],[1041,"NEOPEPTIN LIQ","60ML",47,"TAB"],[1042,"NORASH CREAM","20GM",47,"TOP"],[1043,"SUBSYDE CR CAP","1X10",47,"CAP"],[1044,"THREPTIN DISKETTES 1KG","1KG",47,"TAB"],[1045,"THREPTIN DISKETTES VANILLA","275GM",47,"TAB"],[1046,"THREPTIN LITE DISKETTES","275GM",47,"TAB"],[1047,"THREPTIN MICROMIX POW","200GM",47,"TAB"],[1048,"ZYTEE-L","10ML",47,"TAB"],[1049,"ZYTEE LOTION","10ML",47,"TAB"],[1050,"ZYTEE RB TUBE","10ML",47,"TAB"],[1051,"AMLOKOS DRY SYRP","30ML",48,"TAB"],[1052,"AMLOKOS DS DRY SYRUP","30ML",48,"SYP"],[1053,"ARBIVIT-3 FORT DROPS","15ML",48,"DRP"],[1054,"BRETTKITS TEETHING BISCUITS","1",48,"TAB"],[1055,"HOVITE-L DROPS","15ML",48,"DRP"],[1056,"HOVITE-L SYP","120ML",48,"SYP"],[1057,"LACTODEX 1 PREMIUM 200GM","200GM",48,"TAB"],[1058,"LACTODEX 1 PREMIUM","400GM",48,"TAB"],[1059,"LACTODEX 1 STARTER 200G","200GM",48,"TAB"],[1060,"LACTODEX 1 STARTER 450G","450GM",48,"TAB"],[1061,"LACTODEX 2 FOLLOW-UP 500G","500GM",48,"TAB"],[1062,"LACTODEX 3 450GM","450GM",48,"TAB"],[1063,"LACTODEX 4 450GM","450GM",48,"TAB"],[1064,"LACTODEX GOLD 1","400GM",48,"TAB"],[1065,"LACTODEX LBW 400GM","400GM",48,"TAB"],[1066,"LACTODEX MF 20X","1GM",48,"TAB"],[1067,"LOTEMP DROP","15ML",48,"DRP"],[1068,"LOTEMP SUSP","60ML",48,"TAB"],[1069,"RAPGROW DROP","15ML",48,"DRP"],[1070,"TAXKOS 100 DRY SYRUP","30ML",48,"SYP"],[1071,"TAXKOS 50 DRY SYP","30ML",48,"SYP"],[1072,"THREPTIN DISKETTES JUNIOR","250GM",48,"TAB"],[1073,"VEELAC RICE","400GM",48,"TAB"],[1074,"VEELAC WHEAT","400GM",48,"TAB"],[1075,"VEELAC WHEAT APPLE 400GM","400GM",48,"TAB"],[1076,"ZEROLAC 200G","200GM",48,"TAB"],[1077,"ZEROLAC 400G","400GM",48,"TAB"],[1078,"CORALAN 5MG","1X14",49,"TAB"],[1079,"COSYREL 5/5","1X15",49,"TAB"],[1080,"COVERSYL 2MG","1X10",49,"TAB"],[1081,"COVERSYL 4MG","1X10",49,"TAB"],[1082,"COVERSYL 8 MG","1X10",49,"TAB"],[1083,"COVERSYL AM 4/5","1X10",49,"TAB"],[1084,"COVERSYL AM 8/10","1X10",49,"TAB"],[1085,"COVERSYL AM 8/5","1X10",49,"TAB"],[1086,"COVERSYL PLUS 4/1.25","1X10",49,"TAB"],[1087,"COVERSYL PLUS HD","1X10",49,"TAB"],[1088,"DAFLON 1000MG TAB","1X20",49,"TAB"],[1089,"DAFLON 500 MG","1X10",49,"TAB"],[1090,"DAPASERMEX 10/1000","1X15",49,"TAB"],[1091,"DAPASERMEX 10/500","1X15",49,"TAB"],[1092,"DIAMICRON MR 30","1X10",49,"TAB"],[1093,"DIAMICRON XR 60MG","1X15",49,"TAB"],[1094,"DIAMICRON XR MEX 30/500","1X15",49,"TAB"],[1095,"DIAMICRON XR MEX 60/1000 TAB","1X10",49,"TAB"],[1096,"DIAMICRON XR MEX 60/500","1X15",49,"TAB"],[1097,"FLAVEDON-OD 80MG CAP","1X10",49,"CAP"],[1098,"FLAVIDON MR","1X10",49,"TAB"],[1099,"NATRILAM 10 TAB","1X10",49,"TAB"],[1100,"NATRILAM 2.5 TAB","1X10",49,"TAB"],[1101,"NATRILAM 5/1.5","1X10",49,"TAB"],[1102,"NATRILIX SR 1.5 MG","1X10",49,"TAB"],[1103,"TRIPLIXAM TAB","1X10",49,"TAB"],[1104,"ANOSURE CREAM","30GM",50,"TOP"],[1105,"COLAX PM SYP","200ML",50,"SYP"],[1106,"COLAX SYP","100ML",50,"SYP"],[1107,"CYNOBAC TENDER","1X10",50,"TAB"],[1108,"PARASAFE-1000 TAB","1X10",50,"TAB"],[1109,"PARASAFE 500 TAB","1X10",50,"TAB"],[1110,"PARASAFE-650","1X10",50,"TAB"],[1111,"PARASAFE-650","1X15",50,"TAB"],[1112,"PARASAFE-T","1X10",50,"TAB"],[1113,"SUCARL KID SYP","100ML",50,"SYP"],[1114,"SUCRAL ANO","20G",50,"TAB"],[1115,"SUCRAL MU","5GM",50,"TAB"],[1116,"SUCRAL-O SUSPENSION","200ML",50,"TAB"],[1117,"SUCRAL SUSPENSION","200ML",50,"TAB"],[1118,"SUCRAL TAB","1X10",50,"TAB"],[1119,"BISANZA-2.5 TAB","1X10",51,"TAB"],[1120,"BISANZA-5 TAB","1X10",51,"TAB"],[1121,"BISANZA-T5 TAB","1X10",51,"TAB"],[1122,"BONCUS PLUS","1X10",51,"TAB"],[1123,"CEFUCUS-500","1X10",51,"TAB"],[1124,"FAROCUS 300 TAB","1X6",51,"TAB"],[1125,"GLIMCUS-M1","1X10",51,"TAB"],[1126,"GLIMCUS-M1 TAB","1X15",51,"TAB"],[1127,"GLIMCUS-M2","1X15",51,"TAB"],[1128,"GLIMCUS-MV1","1X10",51,"TAB"],[1129,"GLIMCUS-MV 1","1X15",51,"TAB"],[1130,"GLIMCUS-MV2","1X10",51,"TAB"],[1131,"GLIMCUS MV2.3 TAB","1X15",51,"TAB"],[1132,"GLIMCUS-MV2 TAB","1X15",51,"TAB"],[1133,"GLIMCUS PG1 TAB","1X10",51,"TAB"],[1134,"GLIMCUS-PG2","1X15",51,"TAB"],[1135,"GLIMCUS PG2 TAB","1X10",51,"TAB"],[1136,"NERVISY-D","1X10",51,"TAB"],[1137,"RABUSY-DSR","1X10",51,"TAB"],[1138,"RABUSY PLUS CAP","1X10",51,"CAP"],[1139,"ROZASY-ASP TAB","1X10",51,"TAB"],[1140,"ROZASY F10 TAB","1X10",51,"TAB"],[1141,"ROZASY-GOLD 10 TAB","1X10",51,"TAB"],[1142,"ROZASY GOLD 20 TAB","1X10",51,"TAB"],[1143,"SITAZA-TRIO TAB","1X10",51,"TAB"],[1144,"TAZCUS-40","1X15",51,"TAB"],[1145,"TAZCUS-AM","1X15",51,"TAB"],[1146,"TAZCUS-CH 40","1X15",51,"TAB"],[1147,"TAZCUS-LN 40","1X15",51,"TAB"],[1148,"TAZCUS-MT 25","1X15",51,"TAB"],[1149,"TAZCUS-MT 50","1X15",51,"TAB"],[1150,"TAZCUS-TRIO","1X10",51,"TAB"],[1151,"TAZCUS TRIO","1X15",51,"TAB"],[1152,"AZITEC-500 TAB","1X3",52,"TAB"],[1153,"CHORIOTEC 5000 IU 1","VIAL",52,"INJ"],[1154,"CLARIMIN-250 TAB","1X4",52,"TAB"],[1155,"CLARIMIN-500 TAB","1X4",52,"TAB"],[1156,"CLINDATEC 300 MG CAP","1X8",52,"CAP"],[1157,"CLINDATEC 300 MG INJ INJ","",52,"INJ"],[1158,"CLINDATEC-600MG INJ INJ","",52,"INJ"],[1159,"FORZID INJ","1GRAM",52,"INJ"],[1160,"FORZID-TZ 1.125 GM 1","VIAL",52,"INJ"],[1161,"GLUGON 1MG INJ INJ","",52,"INJ"],[1162,"H-CORT 100 INJ","VIAL",52,"INJ"],[1163,"HEPAGARD INJ","10ML",52,"INJ"],[1164,"HEPAGARD SACHET","5GM",52,"PWD"],[1165,"HEPAGARD TAB","1X10",52,"TAB"],[1166,"LEVOTEC-500 TAB","1X10",52,"TAB"],[1167,"NETMICIN-100 INJ","2ML",52,"INJ"],[1168,"NORALIN INJ","2ML",52,"INJ"],[1169,"NOXAPARIN 60 0.","6ML",52,"TAB"],[1170,"ORVOGLUT 50ML INJ","50ML",52,"INJ"],[1171,"ORVOGLUT SACH","15GM",52,"TAB"],[1172,"PANTAZOL-40 TAB","1X10",52,"TAB"],[1173,"SOL-U-PRED 125MG INJ","VIAL",52,"INJ"],[1174,"SOL-U-PRED 1GM 1","VIAL",52,"INJ"],[1175,"SOL-U-PRED 40 MG","VIAL",52,"INJ"],[1176,"SOL-U-PRED 500MG 1","VIAL",52,"INJ"],[1177,"TECOPLAN-200 INJ","1PEC",52,"INJ"],[1178,"TECOPLAN-400 INJ","1PEC",52,"INJ"],[1179,"THIOPRESS-50 TAB","1X10",52,"TAB"],[1180,"TIPLAB 100MG TAB","1X10",52,"TAB"],[1181,"TIROBAN 5 IV","100ML",52,"TAB"],[1182,"T-PRESSIN 1.0MG INJ","10ML",52,"INJ"],[1183,"U-FIXIM-200 TAB","1X4",52,"TAB"],[1184,"UNICHOLIN INJ","2ML",52,"INJ"],[1185,"UNIRAB 20MG INJ","VIAL",52,"INJ"],[1186,"UNITRAX 1GM","VIAL",52,"INJ"],[1187,"UNITRAX-TZ 1125 INJ 1","VAIL",52,"INJ"],[1188,"CRAMPVIT TAB","1X10",53,"TAB"],[1189,"GLIMASIA M1","1X15",53,"TAB"],[1190,"GLIMASIA M2","1X15",53,"TAB"],[1191,"GLIMASIA MV1","1X15",53,"TAB"],[1192,"GLIMASIA MV2","1X10",53,"TAB"],[1193,"GLIMASIA MV2.3","1X15",53,"TAB"],[1194,"GLIPTSAFE 50","1X15",53,"TAB"],[1195,"GLIPTSAFE M 500","1X15",53,"TAB"],[1196,"NEXMOVIN-DSR","1X10",53,"TAB"],[1197,"TELASIA 3D","1X10",53,"TAB"],[1198,"TELASIA 40","1X10",53,"TAB"],[1199,"TELASIA CT 40","1X15",53,"TAB"],[1200,"TELISIA MT 50","1X10",53,"TAB"],[1201,"TG WELL 10","1X10",53,"TAB"],[1202,"TG WELL 20","1X10",53,"TAB"],[1203,"TG WELL A75","1X10",53,"TAB"],[1204,"TG WELL-F","1X10",53,"TAB"],[1205,"TG WELL GOLD 10","1X10",53,"TAB"],[1206,"TG WELL GOLD 20","1X10",53,"TAB"],[1207,"TORGLU 10","1X10",53,"TAB"],[1208,"TORGLU PLUS 10","1X15",53,"TAB"],[1209,"AZITUS 250","1X5",54,"TAB"],[1210,"BISOTRAK 2.5 TAB","1X10",54,"TAB"],[1211,"BISOTRAK 5 TAB","1X10",54,"TAB"],[1212,"CORALIUM D3 TAB","1X10",54,"TAB"],[1213,"CORALIUM XT TAB","1X15",54,"TAB"],[1214,"ENOXARIN 60 MG INJ 0.","6 ML",54,"INJ"],[1215,"EPORISE 4000 IU PFS 0.","4ML",54,"TAB"],[1216,"ESLO 2.5 MG TAB","1X15",54,"TAB"],[1217,"ESLO 5 MG TAB","1X15",54,"TAB"],[1218,"ESLO AT TAB","1X15",54,"TAB"],[1219,"ESLO D TAB","1X15",54,"TAB"],[1220,"ESLO TEL 2.5 TAB","1X15",54,"TAB"],[1221,"FERONIA XT TAB","1X15",54,"TAB"],[1222,"HILO CAPSULES","1X30",54,"CAP"],[1223,"MAXSTINE M TAB","1X10",54,"TAB"],[1224,"NORMET TAB","1X10",54,"TAB"],[1225,"PELVICK GEL","50GM",54,"TOP"],[1226,"RABIFAST TAB","1X15",54,"TAB"],[1227,"SOVENTUS DC ORAL SUSP","100ML",54,"TAB"],[1228,"SOVENTUS JR SYRUP","60ML",54,"SYP"],[1229,"SOVENTUS LS SYRUP","100ML",54,"SYP"],[1230,"SOVENTUS TRIO SYP","100ML",54,"SYP"],[1231,"TROXIP OD","1X10",54,"TAB"],[1232,"VITANOVA D3 6L INJ","1ML",54,"INJ"],[1233,"VITANOVA D3 DROPS","15ML",54,"DRP"],[1234,"VITANOVA D3 MG TAB","1X10",54,"TAB"],[1235,"VITANOVA D3 NANO SOLUTION 1X","5ML",54,"TAB"],[1236,"VITANOVA D3 SACH SACH","",54,"TAB"],[1237,"ZOSTUM 1.5GM INJ","1X10",54,"INJ"],[1238,"ZOSTUM 500 MG INJ","VIAL",54,"INJ"],[1239,"ZOSTUM O 100 DRY SUSUP","30ML",54,"TAB"],[1240,"ZOSTUM O TAB","1X10",54,"TAB"],[1241,"AUGPEN 625 BID TAB","1X10",55,"TAB"],[1242,"AUGPEN DS SUSPENSION","30ML",55,"TAB"],[1243,"AUGPEN HS SUSPENSION","30ML",55,"TAB"],[1244,"AUGPEN IV 1.2 GM INJ","VIAL",55,"INJ"],[1245,"AUGPEN KID DT TAB","1X10",55,"TAB"],[1246,"BEVON DROPS","15ML",55,"DRP"],[1247,"BEVON SOFTULES","1X15",55,"TAB"],[1248,"BEVON SUSPENSION","200ML",55,"TAB"],[1249,"DIOF DS SUSPENSION","60ML",55,"TAB"],[1250,"DIOF SUSPENSION","60ML",55,"TAB"],[1251,"FEVRIDOL IV","100ML",55,"TAB"],[1252,"MAXTRA C DROP","10ML",55,"DRP"],[1253,"MAXTRA DC SYRUP","120ML",55,"SYP"],[1254,"MAXTRA DROPS","15ML",55,"DRP"],[1255,"MAXTRA GRAGLE","120ML",55,"TAB"],[1256,"MAXTRA LM SYRUP","30ML",55,"SYP"],[1257,"MAXTRA N DROP","15ML",55,"DRP"],[1258,"MAXTRA P ORAL DROPS","15ML",55,"DRP"],[1259,"MAXTRA P SYRUP","60ML",55,"SYP"],[1260,"MAXTRA SYRUP","60ML",55,"SYP"],[1261,"MEROTAC 1GM","VIAL",55,"INJ"],[1262,"NETROMAX 300 INJ","3ML",55,"INJ"],[1263,"PEGCLEAR SYRUP","200ML",55,"SYP"],[1264,"RESPILAX CAP","1X10",55,"CAP"],[1265,"ZENSITA-D 100/10","1X10",55,"TAB"],[1266,"ZENSITA TRIO 500","1X15",55,"TAB"],[1267,"ZINCONIA 50 TAB","1X10",55,"TAB"],[1268,"ZINCONIA SYRUP","100ML",55,"SYP"],[1269,"ZU-C 500 TAB","1X15",55,"TAB"]];
+var CART={};
+var FIDs=[];
+var saved=localStorage.getItem("fids");
+if(saved){try{FIDs=JSON.parse(saved);}catch(e){FIDs=[];}}
+var RMS=10000,rOff=0,rPaused=false,rTimer=null,pTimer=null,pStart=null;
+var filtPS=PS.slice(),curP=1,PS_PG=20;
+
+function nav(p){
+  var pages=document.querySelectorAll(".pg");
+  for(var i=0;i<pages.length;i++) pages[i].className="pg";
+  document.getElementById("pg-"+p).className="pg on";
+  var btns=document.querySelectorAll(".bnav-btn");
+  for(var i=0;i<btns.length;i++) btns[i].className="bnav-btn";
+  var nb=document.querySelector(".bnav-btn[data-p="+JSON.stringify(p)+"]");
+  if(nb) nb.className="bnav-btn on";
+  window.scrollTo(0,0);
+  if(p==="catalogue") renderCat();
+  if(p==="companies") renderCo();
+}
+
+function mkCard(r){
+  var id=r[0],nm=r[1],pk=r[2],ci=r[3],tp=r[4];
+  var col=TC[tp]||"#1565C0";
+  var co=CO[ci]||"";
+  var wa=encodeURIComponent("Hello Anand Medical And Distributors, I want to order: "+nm+(pk?" "+pk:"")+" from "+co+". Please share price.");
+  var d=document.createElement("div");
+  d.className="pc";
+  d.setAttribute("data-id",id);
+  var inner="<div class=\"pc-top\" style=\"background:"+col+"\"><span class=\"pc-type\">"+tp+"</span><div class=\"pc-name\">"+nm+"</div>"+(pk?"<div class=\"pc-pack\">"+pk+"</div>":"")+"</div>";
+  inner+="<div class=\"pc-bot\"><div class=\"pc-co\">"+co+"</div><div class=\"pc-actions\">";
+  inner+="<a class=\"pc-wa\" href=\"https://wa.me/919300910097?text="+wa+"\" target=\"_blank\">&#128172;</a>";
+  inner+="<button class=\"pc-add\" onclick=\"addCart(this,"+id+")\">&plus;Cart</button>";
+  inner+="</div></div>";
+  d.innerHTML=inner;
+  return d;
+}
+
+function getPool(){
+  if(FIDs.length>=4){
+    var r=[];
+    for(var i=0;i<FIDs.length;i++){
+      for(var j=0;j<PS.length;j++){if(PS[j][0]===FIDs[i]){r.push(PS[j]);break;}}
+    }
+    if(r.length>=4) return r;
+  }
+  return PS;
+}
+
+function showBatch(){
+  var pool=getPool();
+  var g=document.getElementById("feat-grid");
+  if(!g) return;
+  g.innerHTML="";
+  var st=(rOff*4)%pool.length;
+  for(var i=0;i<4;i++) g.appendChild(mkCard(pool[(st+i)%pool.length]));
+  var td=Math.min(Math.ceil(pool.length/4),10);
+  var de=document.getElementById("fdots");
+  de.innerHTML="";
+  for(var j=0;j<td;j++){
+    var dot=document.createElement("span");
+    dot.className="fdot"+(j===rOff%td?" on":"");
+    (function(jj){dot.onclick=function(){rOff=jj;showBatch();resetProg();};})(j);
+    de.appendChild(dot);
+  }
+}
+
+function rNext(){rOff++;showBatch();resetProg();}
+function rPrev(){if(rOff>0)rOff--;showBatch();resetProg();}
+
+function togglePause(){
+  rPaused=!rPaused;
+  var b=document.getElementById("pbtn");
+  if(rPaused){b.innerHTML="&#9654;";clearInterval(pTimer);clearTimeout(rTimer);}
+  else{b.innerHTML="&#9646;&#9646;";startCycle();}
+}
+
+function resetProg(){
+  clearInterval(pTimer);clearTimeout(rTimer);
+  var bar=document.getElementById("pbar");if(bar) bar.style.width="0%";
+  pStart=Date.now();
+  if(!rPaused) startCycle();
+}
+
+function startCycle(){
+  pStart=Date.now();clearInterval(pTimer);clearTimeout(rTimer);
+  pTimer=setInterval(function(){
+    if(rPaused) return;
+    var pct=Math.min(((Date.now()-pStart)/RMS)*100,100);
+    var bar=document.getElementById("pbar");
+    if(bar) bar.style.width=pct+"%";
+  },80);
+  rTimer=setTimeout(function(){if(!rPaused){rNext();startCycle();}},RMS);
+}
+
+function renderCat(){
+  var g=document.getElementById("prod-grid");
+  if(!g) return;
+  g.innerHTML="";
+  var st=(curP-1)*PS_PG;
+  var sl=filtPS.slice(st,st+PS_PG);
+  if(!sl.length){
+    g.innerHTML="<div class=\"no-res\">&#128269; No products found.</div>";
+    document.getElementById("rinfo").textContent="";
+    document.getElementById("pagi").innerHTML="";
+    return;
+  }
+  for(var i=0;i<sl.length;i++) g.appendChild(mkCard(sl[i]));
+  document.getElementById("rinfo").textContent=filtPS.length+" products found";
+  renderPagi();
+}
+
+function renderPagi(){
+  var tot=Math.ceil(filtPS.length/PS_PG);
+  var pg=document.getElementById("pagi");
+  pg.innerHTML="";
+  if(tot<=1) return;
+  for(var i=1;i<=tot;i++){
+    var b=document.createElement("button");
+    b.className="pagi-btn"+(i===curP?" on":"");
+    b.textContent=i;
+    b.setAttribute("data-i",i);
+    b.onclick=function(){
+      curP=parseInt(this.getAttribute("data-i"));
+      renderCat();
+      var ct=document.getElementById("cat-top");
+      if(ct) ct.scrollIntoView({behavior:"smooth"});
+    };
+    pg.appendChild(b);
+  }
+}
+
+function applyFilters(){
+  var q=document.getElementById("cat-q").value.toLowerCase().trim();
+  var tf=document.getElementById("type-f").value;
+  var cf=parseInt(document.getElementById("co-f").value);
+  filtPS=[];
+  for(var i=0;i<PS.length;i++){
+    var r=PS[i];
+    var mq=!q||(r[1].toLowerCase().indexOf(q)>-1)||(CO[r[3]]||"").toLowerCase().indexOf(q)>-1;
+    var mt=!tf||r[4]===tf;
+    var mc=isNaN(cf)||cf===-1||r[3]===cf;
+    if(mq&&mt&&mc) filtPS.push(r);
+  }
+  curP=1;renderCat();
+}
+
+function clearFilters(){
+  document.getElementById("cat-q").value="";
+  document.getElementById("type-f").value="";
+  document.getElementById("co-f").value="-1";
+  filtPS=PS.slice();curP=1;renderCat();
+}
+
+function doSearch(){
+  var q=document.getElementById("srch").value.trim().toLowerCase();
+  if(!q) return;
+  document.getElementById("cat-q").value=q;
+  document.getElementById("type-f").value="";
+  document.getElementById("co-f").value="-1";
+  filtPS=[];
+  for(var i=0;i<PS.length;i++){
+    var r=PS[i];
+    if(r[1].toLowerCase().indexOf(q)>-1||(CO[r[3]]||"").toLowerCase().indexOf(q)>-1) filtPS.push(r);
+  }
+  curP=1;nav("catalogue");
+}
+
+function filterType(t){
+  document.getElementById("cat-q").value="";
+  document.getElementById("type-f").value=t;
+  document.getElementById("co-f").value="-1";
+  filtPS=[];
+  for(var i=0;i<PS.length;i++){if(PS[i][4]===t) filtPS.push(PS[i]);}
+  curP=1;nav("catalogue");
+}
+
+function filterByCo(ci){
+  document.getElementById("cat-q").value="";
+  document.getElementById("type-f").value="";
+  document.getElementById("co-f").value=ci;
+  filtPS=[];
+  for(var i=0;i<PS.length;i++){if(PS[i][3]===ci) filtPS.push(PS[i]);}
+  curP=1;nav("catalogue");
+}
+
+function renderCo(){
+  var g=document.getElementById("co-grid");
+  if(!g) return;
+  g.innerHTML="";
+  var q="";
+  var coq=document.getElementById("co-q");
+  if(coq) q=coq.value.toLowerCase();
+  for(var i=0;i<CO.length;i++){
+    var co=CO[i];
+    if(q&&co.toLowerCase().indexOf(q)<0) continue;
+    var cnt=0;for(var j=0;j<PS.length;j++){if(PS[j][3]===i)cnt++;}
+    var d=document.createElement("div");d.className="co-card";
+    d.innerHTML="<div class=\"co-top\"><div class=\"co-ico\">&#127974;</div><div class=\"co-nm\">"+co+"</div><span class=\"co-cnt\">"+cnt+"</span></div><button class=\"co-btn\" onclick=\"filterByCo("+i+")\">Browse &#8594;</button>";
+    g.appendChild(d);
+  }
+}
+
+function renderHomeCo(){
+  var g=document.getElementById("home-co-grid");
+  if(!g) return;
+  g.innerHTML="";
+  for(var i=0;i<Math.min(6,CO.length);i++){
+    var co=CO[i];
+    var cnt=0;for(var j=0;j<PS.length;j++){if(PS[j][3]===i)cnt++;}
+    var d=document.createElement("div");d.className="co-card";
+    d.innerHTML="<div class=\"co-top\"><div class=\"co-ico\">&#127974;</div><div class=\"co-nm\">"+co+"</div><span class=\"co-cnt\">"+cnt+"</span></div><button class=\"co-btn\" onclick=\"filterByCo("+i+")\">Browse &#8594;</button>";
+    g.appendChild(d);
+  }
+}
+
+function addCart(btn,id){
+  var nm="",co="",pk="";
+  for(var i=0;i<PS.length;i++){if(PS[i][0]===id){nm=PS[i][1];pk=PS[i][2];co=CO[PS[i][3]]||"";break;}}
+  if(!CART[id]) CART[id]={id:id,nm:nm,co:co,pk:pk,qty:0};
+  CART[id].qty++;
+  updBadge();
+  btn.className="pc-add done";
+  btn.textContent="\u2713";
+  setTimeout(function(){btn.className="pc-add";btn.innerHTML="&plus;Cart";},1400);
+}
+
+function rmCart(id){delete CART[id];updBadge();renderCart();}
+
+function chQty(id,d){
+  if(CART[id]){
+    CART[id].qty+=d;
+    if(CART[id].qty<=0) rmCart(id);
+    else renderCart();
+  }
+  updBadge();
+}
+
+function setQty(id,v){
+  var n=parseInt(v);
+  if(!n||n<1) n=1;
+  if(n>9999) n=9999;
+  if(CART[id]){CART[id].qty=n;updBadge();}
+}
+
+function clearCart(){CART={};updBadge();renderCart();}
+
+function updBadge(){
+  var t=0;
+  var keys=Object.keys(CART);
+  for(var i=0;i<keys.length;i++) t+=CART[keys[i]].qty;
+  var b=document.getElementById("cbadge");
+  b.textContent=t;
+  b.style.display=t>0?"flex":"none";
+}
+
+function openCart(){
+  document.getElementById("cart-ov").className="cart-ov on";
+  document.getElementById("cart-dr").className="cart-dr on";
+  renderCart();
+}
+function closeCart(){
+  document.getElementById("cart-ov").className="cart-ov";
+  document.getElementById("cart-dr").className="cart-dr";
+}
+
+function renderCart(){
+  var keys=Object.keys(CART);
+  var bd=document.getElementById("cart-bd");
+  var ft=document.getElementById("cart-ft");
+  if(!keys.length){
+    bd.innerHTML="<div class=\"cart-empty\">&#128722;<br>Cart is empty<small>Tap +Cart on any product</small></div>";
+    ft.style.display="none";
+    return;
+  }
+  ft.style.display="block";
+  var html="";var tot=0;
+  for(var i=0;i<keys.length;i++){
+    var id=keys[i];var it=CART[id];tot+=it.qty;
+    var col=TC["TAB"];
+    for(var j=0;j<PS.length;j++){if(PS[j][0]==id){col=TC[PS[j][4]]||"#1565C0";break;}}
+    html+="<div class=\"ci\"><div class=\"ci-col\" style=\"background:"+col+"\">&#128138;</div>";
+    html+="<div class=\"ci-info\"><div class=\"ci-nm\">"+it.nm+(it.pk?" <small style=\"color:var(--mu)\">"+it.pk+"</small>":"")+"</div><div class=\"ci-co\">"+it.co+"</div></div>";
+    html+="<div class=\"ci-qty\"><button class=\"qbtn\" onclick=\"chQty("+id+",-1)\">&#8722;</button>";
+    html+="<input class=\"qinp\" type=\"number\" min=\"1\" max=\"9999\" value=\""+it.qty+"\" onchange=\"setQty("+id+",this.value)\" onclick=\"this.select()\">";
+    html+="<button class=\"qbtn\" onclick=\"chQty("+id+",1)\">+</button></div>";
+    html+="<button class=\"ci-del\" onclick=\"rmCart("+id+")\">&#10005;</button></div>";
+  }
+  bd.innerHTML=html;
+  document.getElementById("cart-tot").textContent=keys.length+" items \u00b7 "+tot+" units";
+  var wm="Hello Anand Medical And Distributors,\nOrder Request:\n\n";
+  for(var i=0;i<keys.length;i++){var it=CART[keys[i]];wm+="- "+it.nm+(it.pk?" ("+it.pk+")":"")+" x"+it.qty+"\n";}
+  wm+="\nPlease confirm availability and price.";
+  document.getElementById("wa-btn").href="https://wa.me/919300910097?text="+encodeURIComponent(wm);
+  document.getElementById("em-btn").href="mailto:anandmedicalmedibox@gmail.com?subject=Order%20Request&body="+encodeURIComponent(wm);
+}
+
+function openAdm(){
+  document.getElementById("adm-ov").className="adm-ov on";
+  document.getElementById("adm-pan").className="adm-pan on";
+  renderFChips();renderAdmList();
+}
+function closeAdm(){
+  document.getElementById("adm-ov").className="adm-ov";
+  document.getElementById("adm-pan").className="adm-pan";
+}
+function toggleFeat(id){
+  var idx=FIDs.indexOf(id);
+  if(idx>-1) FIDs.splice(idx,1); else FIDs.push(id);
+  renderFChips();renderAdmList();
+}
+function clearFeat(){FIDs=[];renderFChips();renderAdmList();}
+
+function renderFChips(){
+  var c=document.getElementById("fchips");
+  var e=document.getElementById("fempty");
+  var cnt=document.getElementById("fcount");
+  c.innerHTML="";cnt.textContent=FIDs.length;
+  if(!FIDs.length){e.style.display="block";return;}
+  e.style.display="none";
+  for(var i=0;i<FIDs.length;i++){
+    var id=FIDs[i];var nm="";
+    for(var j=0;j<PS.length;j++){if(PS[j][0]===id){nm=PS[j][1];break;}}
+    var ch=document.createElement("div");ch.className="fchip";
+    ch.innerHTML=nm.substring(0,14)+(nm.length>14?"..":"")+"<button onclick=\"toggleFeat("+id+")\">&times;</button>";
+    c.appendChild(ch);
+  }
+}
+
+function renderAdmList(){
+  var q=document.getElementById("adm-srch").value.toLowerCase().trim();
+  var list=document.getElementById("adm-list");list.innerHTML="";
+  var fil=[];
+  for(var i=0;i<PS.length;i++){
+    var r=PS[i];
+    if(!q||r[1].toLowerCase().indexOf(q)>-1||(CO[r[3]]||"").toLowerCase().indexOf(q)>-1) fil.push(r);
+  }
+  fil.sort(function(a,b){return (FIDs.indexOf(b[0])>-1?1:0)-(FIDs.indexOf(a[0])>-1?1:0);});
+  var max=Math.min(80,fil.length);
+  for(var i=0;i<max;i++){
+    var r=fil[i];var isSel=FIDs.indexOf(r[0])>-1;
+    var col=TC[r[4]]||"#1565C0";
+    var d=document.createElement("div");
+    d.className="adm-item"+(isSel?" sel":"");
+    d.onclick=(function(rid){return function(){toggleFeat(rid);};})(r[0]);
+    d.innerHTML="<div class=\"adm-t\" style=\"background:"+col+"\">"+r[4]+"</div><div class=\"adm-inf\"><div class=\"adm-nm\">"+r[1]+(r[2]?" <small style=\"color:var(--mu)\">"+r[2]+"</small>":"")+"</div><div class=\"adm-co\">"+(CO[r[3]]||"")+"</div></div><span class=\"adm-star\">"+(isSel?"&#9733;":"&#9734;")+"</span>";
+    list.appendChild(d);
+  }
+  if(fil.length>80){
+    var n=document.createElement("div");
+    n.style.cssText="text-align:center;padding:10px;font-size:10px;color:var(--mu)";
+    n.textContent="Showing 80 of "+fil.length+" - search to narrow";
+    list.appendChild(n);
+  }
+  var ac=document.getElementById("adm-cnt");
+  if(ac) ac.textContent=FIDs.length+" selected";
+}
+
+function saveFeat(){
+  try{localStorage.setItem("fids",JSON.stringify(FIDs));}catch(e){}
+  rOff=0;showBatch();resetProg();closeAdm();
+  var f=document.querySelector(".afab");
+  if(f){var orig=f.innerHTML;f.innerHTML="&#10003; Saved!";f.style.background="#2E7D32";f.style.color="#fff";setTimeout(function(){f.innerHTML=orig;f.style.background="";f.style.color="";},2000);}
+}
+
+window.onload=function(){
+  try{
+    var sv=localStorage.getItem("fids");
+    if(sv) FIDs=JSON.parse(sv);
+  }catch(e){FIDs=[];}
+  showBatch();
+  startCycle();
+  renderHomeCo();
+};
+
+
+/* ── PWA INSTALL ── */
+var deferredPrompt = null;
+
+window.addEventListener("beforeinstallprompt", function(e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!sessionStorage.getItem("installDismissed")) {
+    document.getElementById("inst-banner").className = "show";
+  }
+});
+
+window.addEventListener("appinstalled", function() {
+  document.getElementById("inst-banner").className = "";
+  deferredPrompt = null;
+});
+
+function doInstall() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function() {
+      deferredPrompt = null;
+      document.getElementById("inst-banner").className = "";
+    });
+  }
+}
+
+function dismissBanner() {
+  document.getElementById("inst-banner").className = "";
+  sessionStorage.setItem("installDismissed", "1");
+}
+
+function showInstallHelp() {
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
+  var isAndroid = /android/i.test(navigator.userAgent);
+  if (isAndroid && deferredPrompt) {
+    doInstall();
+  } else {
+    autoDetectBrowser();
+    document.getElementById("ios-popup").className = "show";
+  }
+}
+
+
+function switchTab(tab) {
+  var tabs = ["ios","chrome","samsung"];
+  for (var i=0; i<tabs.length; i++) {
+    var t = document.getElementById("tab-"+tabs[i]);
+    var p = document.getElementById("panel-"+tabs[i]);
+    if (tabs[i] === tab) {
+      t.className = "inst-tab on";
+      p.style.display = "block";
+    } else {
+      t.className = "inst-tab";
+      p.style.display = "none";
+    }
+  }
+}
+
+/* Auto-detect browser and show correct tab */
+function autoDetectBrowser() {
+  var ua = navigator.userAgent.toLowerCase();
+  if (/samsung/.test(ua)) {
+    switchTab("samsung");
+  } else if (/android/.test(ua)) {
+    switchTab("chrome");
+  } else {
+    switchTab("ios");
+  }
+}
+
+function dismissIOS() {
+  document.getElementById("ios-popup").className = "";
+}
+
+/* Show install popup after 4 sec on mobile if not installed */
+setTimeout(function() {
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
+  var isAndroid = /android/i.test(navigator.userAgent);
+  if ((isIOS || isAndroid) && !sessionStorage.getItem("iosDismissed") && !deferredPrompt) {
+    autoDetectBrowser();
+    document.getElementById("ios-popup").className = "show";
+  }
+}, 4000);
+
+</script>
+</body>
+</html>
