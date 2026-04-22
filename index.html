@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Anand Medical">
 <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMEEyMjQwIi8+PHJlY3QgeD0iNTYiIHk9IjIxNiIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI4MCIgcng9IjQwIiBmaWxsPSIjRjlBODI1Ii8+PHJlY3QgeD0iMjE2IiB5PSI1NiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjQwMCIgcng9IjQwIiBmaWxsPSIjRjlBODI1Ii8+PC9zdmc+">
+<link rel="manifest" href='data:application/manifest+json;charset=utf-8,{"name":"Anand Medical And Distributors","short_name":"Anand Medical","description":"B2B Pharma Wholesale - Damoh M.P.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"%230A2240","theme_color":"%230A2240","icons":[{"src":"data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjgwIiBmaWxsPSIjMEEyMjQwIi8+PHJlY3QgeD0iNTYiIHk9IjIxNiIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI4MCIgcng9IjQwIiBmaWxsPSIjRjlBODI1Ii8+PHJlY3QgeD0iMjE2IiB5PSI1NiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjQwMCIgcng9IjQwIiBmaWxsPSIjRjlBODI1Ii8+PC9zdmc+","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}]}'>
 <!-- END PWA META -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#0A2240">
@@ -191,43 +192,42 @@ header{background:var(--n);position:sticky;top:0;z-index:99;box-shadow:0 2px 12p
 .footer b{color:var(--g)}
 .footer a{color:rgba(255,255,255,.4);text-decoration:none}
 
-/* ── INSTALL BANNER ── */
-#inst-banner{display:none;position:fixed;top:0;left:0;right:0;z-index:9999;
-  background:linear-gradient(135deg,#0A2240,#1565C0);
-  padding:12px 14px;align-items:center;gap:10px;
-  border-bottom:3px solid #F9A825;box-shadow:0 4px 20px rgba(0,0,0,.4);}
-#inst-banner.show{display:flex;}
-.ib-icon{width:46px;height:46px;background:#F9A825;border-radius:12px;
-  display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
-.ib-txt{flex:1;min-width:0;}
-.ib-title{font-size:13px;font-weight:800;color:#fff;line-height:1.2;}
-.ib-sub{font-size:10px;color:rgba(255,255,255,.6);margin-top:2px;}
-.ib-btn{background:#F9A825;color:#0A2240;border:none;border-radius:10px;
-  padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;
-  font-family:inherit;white-space:nowrap;flex-shrink:0;}
-.ib-close{background:rgba(255,255,255,.12);border:none;color:rgba(255,255,255,.7);
-  border-radius:8px;width:30px;height:30px;font-size:16px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-
-/* ── IOS INSTALL POPUP ── */
-#ios-popup{display:none;position:fixed;bottom:80px;left:16px;right:16px;z-index:9999;
+/* ── INSTALL MODAL ── */
+#inst-ov{display:none;position:fixed;inset:0;background:rgba(10,34,64,.65);z-index:9998;}
+#inst-ov.show{display:block;}
+#inst-modal{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(92vw,420px);max-height:86vh;overflow-y:auto;z-index:9999;
   background:#fff;border-radius:18px;padding:20px 18px;
-  box-shadow:0 8px 40px rgba(0,0,0,.25);border:2px solid #F9A825;}
-#ios-popup.show{display:block;}
-#ios-popup::after{content:"";position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);
-  border:12px solid transparent;border-top-color:#F9A825;border-bottom:none;}
-.ios-title{font-size:15px;font-weight:800;color:#0A2240;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
-.ios-title span{width:38px;height:38px;background:#0A2240;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
-.ios-steps{margin-top:14px;}
-.ios-step{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #F0F4FA;}
-.ios-step:last-child{border-bottom:none;}
-.ios-step-n{width:24px;height:24px;background:#F9A825;color:#0A2240;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:1px;}
-.ios-step-t{font-size:12px;color:#0A2240;line-height:1.5;font-weight:500;}
-.ios-step-t b{color:#1565C0;}
-.ios-close-btn{width:100%;padding:12px;background:#0A2240;color:#fff;border:none;
-  border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:14px;}
-
+  box-shadow:0 20px 60px rgba(0,0,0,.45);border:2px solid #F9A825;}
+#inst-modal.show{display:block;}
+.inst-x{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;
+  background:#F0F4FA;border:none;font-size:13px;cursor:pointer;color:#607D8B;
+  display:flex;align-items:center;justify-content:center;font-family:inherit;}
+.inst-hdr{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-right:28px;}
+.inst-ico{width:48px;height:48px;background:#0A2240;color:#F9A825;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.inst-t1{font-size:15px;font-weight:800;color:#0A2240;line-height:1.2;}
+.inst-t2{font-size:11px;color:#607D8B;margin-top:3px;}
+.inst-native{width:100%;padding:14px;background:linear-gradient(135deg,#F9A825,#F57C00);
+  color:#0A2240;border:none;border-radius:12px;font-size:14px;font-weight:800;
+  cursor:pointer;font-family:inherit;margin-bottom:12px;
+  box-shadow:0 4px 14px rgba(249,168,37,.45);}
+.inst-plat{font-size:12px;font-weight:800;color:#1565C0;margin-bottom:6px;
+  display:flex;align-items:center;gap:6px;}
+.inst-warn{background:#FFF3E0;border:1px solid #FFB74D;border-radius:10px;
+  padding:10px 12px;font-size:11px;color:#E65100;margin-bottom:10px;line-height:1.5;}
+.inst-warn b{color:#BF360C;}
+.inst-step{display:flex;align-items:flex-start;gap:10px;padding:9px 0;
+  border-bottom:1px solid #F0F4FA;}
+.inst-step:last-child{border-bottom:none;}
+.inst-n{width:24px;height:24px;background:#F9A825;color:#0A2240;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;
+  flex-shrink:0;margin-top:1px;}
+.inst-tx{font-size:12px;color:#0A2240;line-height:1.5;font-weight:500;}
+.inst-tx b{color:#1565C0;}
+.inst-got{width:100%;padding:12px;background:#0A2240;color:#fff;border:none;
+  border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;
+  font-family:inherit;margin-top:12px;}
 
 </style>
 </head>
@@ -257,35 +257,22 @@ header{background:var(--n);position:sticky;top:0;z-index:99;box-shadow:0 2px 12p
   <span class="chip">&#128205; Damoh M.P.</span><button class="chip chip-wa" onclick="showInstallHelp()" style="cursor:pointer;border:none;">&#10507; Install App</button>
 </div>
 
-<!-- INSTALL BANNER (Android Chrome) -->
-<div id="inst-banner">
-  <div class="ib-icon">&#128138;</div>
-  <div class="ib-txt">
-    <div class="ib-title">Install Anand Medical App</div>
-    <div class="ib-sub">Add to home screen for quick access</div>
-  </div>
-  <button class="ib-btn" onclick="doInstall()">&#10507; Install</button>
-  <button class="ib-close" onclick="dismissBanner()">&#10005;</button>
-</div>
-
-<!-- IOS INSTALL POPUP -->
-<div id="ios-popup">
-  <div class="ios-title"><span>&#128138;</span>Add to Home Screen</div>
-  <div class="ios-steps">
-    <div class="ios-step">
-      <div class="ios-step-n">1</div>
-      <div class="ios-step-t">Tap the <b>Share button</b> at the bottom of your browser</div>
-    </div>
-    <div class="ios-step">
-      <div class="ios-step-n">2</div>
-      <div class="ios-step-t">Scroll down and tap <b>"Add to Home Screen"</b> &#10010;</div>
-    </div>
-    <div class="ios-step">
-      <div class="ios-step-n">3</div>
-      <div class="ios-step-t">Tap <b>"Add"</b> — the app icon will appear on your home screen &#127775;</div>
+<!-- INSTALL MODAL -->
+<div id="inst-ov" onclick="closeInst()"></div>
+<div id="inst-modal" role="dialog" aria-label="Install App">
+  <button class="inst-x" onclick="closeInst()" aria-label="Close">&#10005;</button>
+  <div class="inst-hdr">
+    <div class="inst-ico">&#128138;</div>
+    <div>
+      <div class="inst-t1">Install Anand Medical</div>
+      <div class="inst-t2">Quick access from your home screen</div>
     </div>
   </div>
-  <button class="ios-close-btn" onclick="dismissIOS()">Got it &#10003;</button>
+  <button id="inst-native" class="inst-native" onclick="doInstall()" style="display:none">
+    &#10507; Install App Now
+  </button>
+  <div id="inst-body"></div>
+  <button class="inst-got" onclick="closeInst()">Got it &#10003;</button>
 </div>
 
 <div class="cart-ov" id="cart-ov" onclick="closeCart()"></div>
@@ -832,59 +819,173 @@ window.onload=function(){
 };
 
 
-/* ── PWA INSTALL ── */
+/* ── PWA INSTALL — Android + iOS bookmark ── */
 var deferredPrompt = null;
 
 window.addEventListener("beforeinstallprompt", function(e) {
   e.preventDefault();
   deferredPrompt = e;
-  if (!sessionStorage.getItem("installDismissed")) {
-    document.getElementById("inst-banner").className = "show";
-  }
+  var btn = document.getElementById("inst-native");
+  if (btn) btn.style.display = "block";
 });
 
 window.addEventListener("appinstalled", function() {
-  document.getElementById("inst-banner").className = "";
   deferredPrompt = null;
+  var btn = document.getElementById("inst-native");
+  if (btn) btn.style.display = "none";
+  closeInst();
 });
 
 function doInstall() {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function() {
-      deferredPrompt = null;
-      document.getElementById("inst-banner").className = "";
-    });
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(choice) {
+    deferredPrompt = null;
+    var btn = document.getElementById("inst-native");
+    if (btn) btn.style.display = "none";
+    if (choice && choice.outcome === "accepted") closeInst();
+  });
+}
+
+function isStandalone() {
+  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+         window.navigator.standalone === true;
+}
+
+function detectPlatform() {
+  var ua = navigator.userAgent;
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+  var isAndroid = /android/i.test(ua);
+  if (isIOS) {
+    if (/crios/i.test(ua)) return "ios-chrome";
+    if (/fxios/i.test(ua)) return "ios-firefox";
+    if (/edgios/i.test(ua)) return "ios-edge";
+    if (/safari/i.test(ua)) return "ios-safari";
+    return "ios-other";
   }
-}
-
-function dismissBanner() {
-  document.getElementById("inst-banner").className = "";
-  sessionStorage.setItem("installDismissed", "1");
-}
-
-function showInstallHelp() {
-  var isAndroid = /android/i.test(navigator.userAgent);
-  if (isAndroid && deferredPrompt) {
-    doInstall();
-  } else {
-    document.getElementById("ios-popup").className = "show";
+  if (isAndroid) {
+    if (/samsungbrowser/i.test(ua)) return "android-samsung";
+    if (/firefox/i.test(ua)) return "android-firefox";
+    return "android-chrome";
   }
+  return "desktop";
 }
 
-function dismissIOS() {
-  document.getElementById("ios-popup").className = "";
-  sessionStorage.setItem("iosDismissed", "1");
+var INST_GUIDES = {
+  "ios-safari": {
+    title: "&#127823; iPhone / iPad &middot; Safari",
+    steps: [
+      "Tap the <b>Share button</b> &#11014;&#65039; at the bottom of Safari",
+      "Scroll down and tap <b>\"Add to Home Screen\"</b> &#10010;",
+      "Tap <b>\"Add\"</b> &mdash; the app icon appears on your home screen &#127775;"
+    ]
+  },
+  "ios-chrome": {
+    title: "&#127823; iPhone &middot; Chrome",
+    warn: "Chrome on iPhone cannot install apps. Please open this page in <b>Safari</b>.",
+    steps: [
+      "Tap the <b>&#8230; menu</b> in Chrome and choose <b>\"Open in Safari\"</b>",
+      "In Safari, tap the <b>Share button</b> &#11014;&#65039;",
+      "Tap <b>\"Add to Home Screen\"</b> &#10010; then <b>Add</b>"
+    ]
+  },
+  "ios-firefox": {
+    title: "&#127823; iPhone &middot; Firefox",
+    warn: "Firefox on iPhone cannot install apps. Please open this page in <b>Safari</b>.",
+    steps: [
+      "Tap Firefox menu &rarr; <b>Share</b> &rarr; <b>Open in Safari</b>",
+      "In Safari, tap the <b>Share button</b> &#11014;&#65039;",
+      "Tap <b>\"Add to Home Screen\"</b> &#10010; then <b>Add</b>"
+    ]
+  },
+  "ios-edge": {
+    title: "&#127823; iPhone &middot; Edge",
+    warn: "Edge on iPhone cannot install apps. Please open this page in <b>Safari</b>.",
+    steps: [
+      "Copy the page link from Edge",
+      "Open <b>Safari</b> and paste the link",
+      "Tap <b>Share</b> &#11014;&#65039; &rarr; <b>Add to Home Screen</b>"
+    ]
+  },
+  "ios-other": {
+    title: "&#127823; iPhone / iPad",
+    warn: "Only <b>Safari</b> can install apps on iPhone. Please open this page in Safari.",
+    steps: [
+      "Open the page in <b>Safari</b>",
+      "Tap the <b>Share button</b> &#11014;&#65039;",
+      "Tap <b>\"Add to Home Screen\"</b> &#10010; then <b>Add</b>"
+    ]
+  },
+  "android-chrome": {
+    title: "&#129302; Android &middot; Chrome",
+    steps: [
+      "Tap the <b>&vellip; menu</b> at the top-right of Chrome",
+      "Tap <b>\"Install app\"</b> or <b>\"Add to Home screen\"</b> &#10010;",
+      "Tap <b>\"Install\"</b> &mdash; the app appears on your home screen &#127775;"
+    ]
+  },
+  "android-samsung": {
+    title: "&#129302; Android &middot; Samsung Internet",
+    steps: [
+      "Tap the <b>&equiv; menu</b> at the bottom of Samsung Internet",
+      "Tap <b>\"Add page to\"</b> &rarr; <b>\"Home screen\"</b>",
+      "Tap <b>\"Add\"</b> &mdash; the app icon appears on your home screen &#127775;"
+    ]
+  },
+  "android-firefox": {
+    title: "&#129302; Android &middot; Firefox",
+    steps: [
+      "Tap the <b>&vellip; menu</b> at the top-right of Firefox",
+      "Tap <b>\"Install\"</b> or <b>\"Add to Home screen\"</b>",
+      "Confirm &mdash; the app appears on your home screen &#127775;"
+    ]
+  },
+  "desktop": {
+    title: "&#128187; Desktop",
+    steps: [
+      "Click the <b>install icon</b> &#8681; in the address bar (Chrome / Edge)",
+      "Or open the browser menu and choose <b>\"Install Anand Medical\"</b>",
+      "Click <b>\"Install\"</b> to confirm"
+    ]
+  }
+};
+
+function renderInstGuide() {
+  var guide = INST_GUIDES[detectPlatform()] || INST_GUIDES["desktop"];
+  var html = '<div class="inst-plat">' + guide.title + '</div>';
+  if (guide.warn) {
+    html += '<div class="inst-warn">&#9888;&#65039; ' + guide.warn + '</div>';
+  }
+  for (var i = 0; i < guide.steps.length; i++) {
+    html += '<div class="inst-step"><div class="inst-n">' + (i+1) + '</div>' +
+            '<div class="inst-tx">' + guide.steps[i] + '</div></div>';
+  }
+  document.getElementById("inst-body").innerHTML = html;
+  var btn = document.getElementById("inst-native");
+  if (btn) btn.style.display = deferredPrompt ? "block" : "none";
 }
 
-/* Show install popup after 4 sec on mobile if not installed */
+function openInst() {
+  if (isStandalone()) return;
+  renderInstGuide();
+  document.getElementById("inst-ov").className = "show";
+  document.getElementById("inst-modal").className = "show";
+}
+
+function closeInst() {
+  document.getElementById("inst-ov").className = "";
+  document.getElementById("inst-modal").className = "";
+  sessionStorage.setItem("instDismissed", "1");
+}
+
+function showInstallHelp() { openInst(); }
+
+/* Auto-open once on mobile after 5s if not installed and not dismissed */
 setTimeout(function() {
-  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
-  var isAndroid = /android/i.test(navigator.userAgent);
-  if ((isIOS || isAndroid) && !sessionStorage.getItem("iosDismissed") && !deferredPrompt) {
-    document.getElementById("ios-popup").className = "show";
-  }
-}, 4000);
+  if (isStandalone()) return;
+  if (sessionStorage.getItem("instDismissed")) return;
+  if (/iphone|ipad|ipod|android/i.test(navigator.userAgent)) openInst();
+}, 5000);
 
 </script>
 </body>
